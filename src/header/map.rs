@@ -2528,6 +2528,7 @@ unsafe impl<'a, T: Sync> Send for Iter<'a, T> {}
 // ===== impl IterMut =====
 
 impl<'a, T> IterMut<'a, T> {
+    #[cfg_attr(flux, flux::opts(allow_raw_deref = "ok"))]
     fn next_unsafe(&mut self) -> Option<(*const HeaderName, *mut T)> {
         use self::Cursor::*;
 
@@ -3265,6 +3266,7 @@ impl<'a, T: 'a> Iterator for ValueIterMut<'a, T> {
 }
 
 impl<'a, T: 'a> DoubleEndedIterator for ValueIterMut<'a, T> {
+    #[cfg_attr(flux, flux::opts(allow_raw_deref = "ok"))]
     fn next_back(&mut self) -> Option<Self::Item> {
         use self::Cursor::*;
 
@@ -3755,12 +3757,14 @@ impl<T> Copy for RawLinks<T> {}
 impl<T> ops::Index<usize> for RawLinks<T> {
     type Output = Option<Links>;
 
+    #[cfg_attr(flux, flux::opts(allow_raw_deref = "ok"))]
     fn index(&self, idx: usize) -> &Self::Output {
         unsafe { &(*self.0)[idx].links }
     }
 }
 
 impl<T> ops::IndexMut<usize> for RawLinks<T> {
+    #[cfg_attr(flux, flux::opts(allow_raw_deref = "ok"))]
     fn index_mut(&mut self, idx: usize) -> &mut Self::Output {
         unsafe { &mut (*self.0)[idx].links }
     }
