@@ -1,105 +1,114 @@
 key	file	line	fn	kind	code	status	callee	note	first_seen	last_seen
-"src/extensions.rs|write|explicit panic|unreachable!(""TypeId calls write_u64"")|1"	src/extensions.rs	16	write	explicit panic	"unreachable!(""TypeId calls write_u64"")"	open			http02-r1	http02-r1
-src/header/map.rs|?|explicit panic|PartialEq|1	src/header/map.rs	301	?	explicit panic	PartialEq	open			http02-r1	http02-r1
-src/header/map.rs|new|unwrap/expect|HeaderMap::try_with_capacity(0).unwrap()|1	src/header/map.rs	449	new	unwrap/expect	HeaderMap::try_with_capacity(0).unwrap()	open			http02-r1	http02-r1
-"src/header/map.rs|with_capacity|unwrap/expect|Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	477	with_capacity	unwrap/expect	"Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|try_with_capacity|overflow|(raw_cap - 1)|1	src/header/map.rs	522	try_with_capacity	overflow	(raw_cap - 1)	open			http02-r1	http02-r1
-"src/header/map.rs|reserve|unwrap/expect|self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	674	reserve	unwrap/expect	"self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|try_reserve|overflow|self.mask = cap as Size - 1|1	src/header/map.rs	719	try_reserve	overflow	self.mask = cap as Size - 1	open			http02-r1	http02-r1
-src/header/map.rs|get2|index|[found]|1	src/header/map.rs	764	get2	index	[found]	open			http02-r1	http02-r1
-src/header/map.rs|get_mut|index|[found]|1	src/header/map.rs	794	get_mut	index	[found]	open			http02-r1	http02-r1
-src/header/map.rs|value_iter|index|[idx]|1	src/header/map.rs	1053	value_iter	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|value_iter_mut|index|[idx]|1	src/header/map.rs	1078	value_iter_mut	index	[idx]	open			http02-r1	http02-r1
-"src/header/map.rs|entry|unwrap/expect|key.try_entry(self).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1124	entry	unwrap/expect	"key.try_entry(self).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|try_entry2|index|[$pos]|1	src/header/map.rs	1164	try_entry2	index	[$pos]	open			http02-r1	http02-r1
-src/header/map.rs|try_entry2|index|$map.indices[$probe]|1	src/header/map.rs	1164	try_entry2	index	$map.indices[$probe]	open			http02-r1	http02-r1
-"src/header/map.rs|insert|unwrap/expect|self.try_insert(key, val).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1228	insert	unwrap/expect	"self.try_insert(key, val).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|insert_occupied|index|[index]|1	src/header/map.rs	1305	insert_occupied	index	[index]	open			http02-r1	http02-r1
-src/header/map.rs|insert_occupied|index|[index]|2	src/header/map.rs	1309	insert_occupied	index	[index]	open			http02-r1	http02-r1
-src/header/map.rs|insert_occupied_mult|index|[index]|1	src/header/map.rs	1318	insert_occupied_mult	index	[index]	open			http02-r1	http02-r1
-"src/header/map.rs|append|unwrap/expect|self.try_append(key, value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1373	append	unwrap/expect	"self.try_append(key, value) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|find|index|[i]|1	src/header/map.rs	1471	find	index	[i]	open			http02-r1	http02-r1
-src/header/map.rs|remove|index|[idx]|1	src/header/map.rs	1532	remove	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|remove_found|index|self.indices[probe]|1	src/header/map.rs	1554	remove_found	index	self.indices[probe]	open			http02-r1	http02-r1
-src/header/map.rs|remove_found|index|[links.next]|1	src/header/map.rs	1575	remove_found	index	[links.next]	open			http02-r1	http02-r1
-src/header/map.rs|remove_found|index|[links.tail]|1	src/header/map.rs	1576	remove_found	index	[links.tail]	open			http02-r1	http02-r1
-src/header/map.rs|try_grow|index|[first_ideal..]|1	src/header/map.rs	1758	try_grow	index	[first_ideal..]	open			http02-r1	http02-r1
-src/header/map.rs|try_grow|overflow|self.capacity() - self.entries.len()|1	src/header/map.rs	1767	try_grow	overflow	self.capacity() - self.entries.len()	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[idx]|1	src/header/map.rs	1791	remove_extra_value	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[prev].as_mut().unwrap()|1	src/header/map.rs	1806	remove_extra_value	unwrap/expect	raw_links[prev].as_mut().unwrap()	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[next]|1	src/header/map.rs	1810	remove_extra_value	index	[next]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[next].as_mut().unwrap()|1	src/header/map.rs	1815	remove_extra_value	unwrap/expect	raw_links[next].as_mut().unwrap()	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[prev]|2	src/header/map.rs	1819	remove_extra_value	index	[prev]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[prev]|1	src/header/map.rs	1825	remove_extra_value	index	[prev]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[next]|2	src/header/map.rs	1826	remove_extra_value	index	[next]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[idx]|2	src/header/map.rs	1853	remove_extra_value	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|1	src/header/map.rs	1866	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[extra_idx]|1	src/header/map.rs	1871	remove_extra_value	index	[extra_idx]	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|2	src/header/map.rs	1879	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http02-r1	http02-r1
-src/header/map.rs|remove_extra_value|index|[extra_idx]|2	src/header/map.rs	1884	remove_extra_value	index	[extra_idx]	open			http02-r1	http02-r1
-"src/header/map.rs|extend|explicit panic|panic!(""expected a header name, but got None"")|1"	src/header/map.rs	2092	extend	explicit panic	"panic!(""expected a header name, but got None"")"	open			http02-r1	http02-r1
-"src/header/map.rs|extend|unwrap/expect|self.try_entry2(key).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2097	extend	unwrap/expect	"self.try_entry2(key).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-"src/header/map.rs|default|unwrap/expect|HeaderMap::try_with_capacity(0).expect(""zero capacity should never fail"")|1"	src/header/map.rs	2171	default	unwrap/expect	"HeaderMap::try_with_capacity(0).expect(""zero capacity should never fail"")"	open			http02-r1	http02-r1
-src/header/map.rs|append_value|index|[links.tail]|1	src/header/map.rs	2230	append_value	index	[links.tail]	open			http02-r1	http02-r1
-src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|1	src/header/map.rs	2291	size_hint	overflow	map.entries.len() - self.entry	open			http02-r1	http02-r1
-src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|2	src/header/map.rs	2353	size_hint	overflow	map.entries.len() - self.entry	open			http02-r1	http02-r1
-src/header/map.rs|size_hint|overflow|self.len - self.idx|1	src/header/map.rs	2464	size_hint	overflow	self.len - self.idx	open			http02-r1	http02-r1
-"src/header/map.rs|or_insert|unwrap/expect|self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2515	or_insert	unwrap/expect	"self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-"src/header/map.rs|or_insert_with|unwrap/expect|self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2596	or_insert_with	unwrap/expect	"self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-"src/header/map.rs|insert|unwrap/expect|self.try_insert(value).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2719	insert	unwrap/expect	"self.try_insert(value).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|try_insert|index|[index]|1	src/header/map.rs	2745	try_insert	index	[index]	open			http02-r1	http02-r1
-"src/header/map.rs|insert_entry|unwrap/expect|self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2767	insert_entry	unwrap/expect	"self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r1
-src/header/map.rs|next_back|index|[self.index]|1	src/header/map.rs	2926	next_back	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|next_back|index|[idx]|1	src/header/map.rs	2929	next_back	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|key|index|[self.index]|1	src/header/map.rs	3102	key	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|get|index|[self.index]|1	src/header/map.rs	3129	get	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|get_mut|index|[self.index]|1	src/header/map.rs	3153	get_mut	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|into_mut|index|[self.index]|1	src/header/map.rs	3180	into_mut	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|append|index|[idx]|1	src/header/map.rs	3255	append	index	[idx]	open			http02-r1	http02-r1
-src/header/map.rs|remove_entry|index|[self.index]|1	src/header/map.rs	3304	remove_entry	index	[self.index]	open			http02-r1	http02-r1
-src/header/map.rs|remove_entry_mult|index|[self.index]|1	src/header/map.rs	3321	remove_entry_mult	index	[self.index]	open			http02-r1	http02-r1
-"src/header/map.rs|to_raw_capacity|explicit panic|panic!( ""requested capacity {} too large: overflow while converting to raw capac|1"	src/header/map.rs	3596	to_raw_capacity	explicit panic	"panic!( ""requested capacity {} too large: overflow while converting to raw capac"	open			http02-r1	http02-r1
-src/header/name.rs|?|explicit panic|PartialEq|1	src/header/name.rs	43	?	explicit panic	PartialEq	open			http02-r1	http02-r1
-src/header/name.rs|parse_hdr|index|table[*index as usize]|1	src/header/name.rs	1079	parse_hdr	index	table[*index as usize]	open			http02-r1	http02-r1
-src/header/name.rs|from_bytes|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1127	from_bytes	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r1
-src/header/name.rs|from_lowercase|index|HEADER_CHARS_H2[b as usize]|1	src/header/name.rs	1179	from_lowercase	index	HEADER_CHARS_H2[b as usize]	open			http02-r1	http02-r1
-src/header/name.rs|from_static|index|HEADER_CHARS_H2[name_bytes[i] as usize]|1	src/header/name.rs	1264	from_static	index	HEADER_CHARS_H2[name_bytes[i] as usize]	open			http02-r1	http02-r1
-src/header/name.rs|from_static|index|([] as [u8; 0])[0]|1	src/header/name.rs	1270	from_static	index	([] as [u8; 0])[0]	open			http02-r1	http02-r1
-"src/header/name.rs|from_static|unwrap/expect|parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid|1"	src/header/name.rs	1540	from_static	unwrap/expect	"parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid"	open			http02-r1	http02-r1
-src/header/name.rs|from|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1568	from	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r1
-src/header/name.rs|hash|index|HEADER_CHARS[b as usize]|1	src/header/name.rs	1626	hash	index	HEADER_CHARS[b as usize]	open			http02-r1	http02-r1
-src/header/name.rs|eq_ignore_ascii_case|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1640	eq_ignore_ascii_case	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r1
-src/header/value.rs|from_static|index|([] as [u8; 0])[0]|1	src/header/value.rs	88	from_static	index	([] as [u8; 0])[0]	open			http02-r1	http02-r1
-src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	183	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	183	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	207	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	207	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/method.rs|as_str|index|[..*len as usize]|1	src/method.rs	342	as_str	index	[..*len as usize]	open			http02-r1	http02-r1
-src/method.rs|write_checked|index|METHOD_CHARS[b as usize]|1	src/method.rs	413	write_checked	index	METHOD_CHARS[b as usize]	open			http02-r1	http02-r1
-src/method.rs|write_checked|index|dst[i]|1	src/method.rs	419	write_checked	index	dst[i]	open			http02-r1	http02-r1
-src/status.rs|as_str|overflow|(self.0.get() - 100)|1	src/status.rs	136	as_str	overflow	(self.0.get() - 100)	open			http02-r1	http02-r1
-"src/uri/authority.rs|from_static|unwrap/expect|Authority::from_shared(Bytes::from_static(src.as_bytes())) .expect(""static str i|1"	src/uri/authority.rs	49	from_static	unwrap/expect	"Authority::from_shared(Bytes::from_static(src.as_bytes())) .expect(""static str i"	open			http02-r1	http02-r1
-src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/authority.rs	61	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/authority.rs	61	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-"src/uri/authority.rs|host|unwrap/expect|auth .rsplitn(2, '@') .next() .expect(""split always has at least 1 item"");|1"	src/uri/authority.rs	488	host	unwrap/expect	"auth .rsplitn(2, '@') .next() .expect(""split always has at least 1 item"");"	open			http02-r1	http02-r1
-src/uri/authority.rs|host|index|host_port.as_bytes()[0]|1	src/uri/authority.rs	493	host	index	host_port.as_bytes()[0]	open			http02-r1	http02-r1
-"src/uri/authority.rs|host|unwrap/expect|host_port .find(']') .expect(""parsing should validate brackets"");|1"	src/uri/authority.rs	494	host	unwrap/expect	"host_port .find(']') .expect(""parsing should validate brackets"");"	open			http02-r1	http02-r1
-"src/uri/authority.rs|host|unwrap/expect|host_port .split(':') .next() .expect(""split always has at least 1 item"")|1"	src/uri/authority.rs	500	host	unwrap/expect	"host_port .split(':') .next() .expect(""split always has at least 1 item"")"	open			http02-r1	http02-r1
-src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/uri/mod.rs|from_shared|index|s[0]|2	src/uri/mod.rs	304	from_shared	index	s[0]	open			http02-r1	http02-r1
-src/uri/mod.rs|from_shared|index|s[0]|1	src/uri/mod.rs	332	from_shared	index	s[0]	open			http02-r1	http02-r1
-"src/uri/mod.rs|from_static|explicit panic|panic!(""static str is not valid URI: {}"", e)|1"	src/uri/mod.rs	365	from_static	explicit panic	"panic!(""static str is not valid URI: {}"", e)"	open			http02-r1	http02-r1
-src/uri/mod.rs|eq|index|[..path.len()]|1	src/uri/mod.rs	957	eq	index	[..path.len()]	open			http02-r1	http02-r1
-src/uri/mod.rs|eq|index|[path.len()..]|1	src/uri/mod.rs	964	eq	index	[path.len()..]	open			http02-r1	http02-r1
-src/uri/mod.rs|eq|index|[..query.len()]|1	src/uri/mod.rs	982	eq	index	[..query.len()]	open			http02-r1	http02-r1
-src/uri/mod.rs|eq|index|[query.len()..]|1	src/uri/mod.rs	986	eq	index	[query.len()..]	open			http02-r1	http02-r1
-src/uri/path.rs|from_static|unwrap/expect|PathAndQuery::from_shared(src).unwrap()|1	src/uri/path.rs	127	from_static	unwrap/expect	PathAndQuery::from_shared(src).unwrap()	open			http02-r1	http02-r1
-src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/path.rs	138	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/path.rs	138	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r1
-src/uri/path.rs|fmt|index|self.data.as_bytes()[0]|1	src/uri/path.rs	335	fmt	index	self.data.as_bytes()[0]	open			http02-r1	http02-r1
-src/uri/scheme.rs|as_str|explicit panic|unreachable!()|1	src/uri/scheme.rs	65	as_str	explicit panic	unreachable!()	open			http02-r1	http02-r1
-src/uri/scheme.rs|eq|explicit panic|unreachable!()|1	src/uri/scheme.rs	136	eq	explicit panic	unreachable!()	open			http02-r1	http02-r1
-src/uri/scheme.rs|parse_exact|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	251	parse_exact	index	SCHEME_CHARS[b as usize]	open			http02-r1	http02-r1
-src/uri/scheme.rs|parse|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	288	parse	index	SCHEME_CHARS[b as usize]	open			http02-r1	http02-r1
-src/version.rs|fmt|explicit panic|unreachable!()|1	src/version.rs	72	fmt	explicit panic	unreachable!()	open			http02-r1	http02-r1
+"src/extensions.rs|write|explicit panic|unreachable!(""TypeId calls write_u64"")|1"	src/extensions.rs	16	write	explicit panic	"unreachable!(""TypeId calls write_u64"")"	open			http02-r1	http02-r3
+src/header/map.rs|?|explicit panic|PartialEq|1	src/header/map.rs	301	?	explicit panic	PartialEq	open			http02-r1	http02-r3
+src/header/map.rs|new|unwrap/expect|HeaderMap::try_with_capacity(0).unwrap()|1	src/header/map.rs	449	new	unwrap/expect	HeaderMap::try_with_capacity(0).unwrap()	open			http02-r1	http02-r3
+"src/header/map.rs|with_capacity|unwrap/expect|Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	477	with_capacity	unwrap/expect	"Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_with_capacity|overflow|(raw_cap - 1)|1	src/header/map.rs	522	try_with_capacity	overflow	(raw_cap - 1)	open			http02-r1	http02-r3
+"src/header/map.rs|reserve|unwrap/expect|self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	674	reserve	unwrap/expect	"self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_reserve|overflow|self.mask = cap as Size - 1|1	src/header/map.rs	719	try_reserve	overflow	self.mask = cap as Size - 1	open			http02-r1	http02-r3
+src/header/map.rs|get2|index|[found]|1	src/header/map.rs	764	get2	index	[found]	open			http02-r1	http02-r3
+src/header/map.rs|get_mut|index|[found]|1	src/header/map.rs	794	get_mut	index	[found]	open			http02-r1	http02-r3
+src/header/map.rs|value_iter|index|[idx]|1	src/header/map.rs	1053	value_iter	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|value_iter_mut|index|[idx]|1	src/header/map.rs	1078	value_iter_mut	index	[idx]	open			http02-r1	http02-r3
+"src/header/map.rs|entry|unwrap/expect|key.try_entry(self).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1124	entry	unwrap/expect	"key.try_entry(self).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_entry2|index|[$pos]|1	src/header/map.rs	1164	try_entry2	index	[$pos]	open			http02-r1	http02-r3
+src/header/map.rs|try_entry2|index|$map.indices[$probe]|1	src/header/map.rs	1164	try_entry2	index	$map.indices[$probe]	open			http02-r1	http02-r3
+"src/header/map.rs|insert|unwrap/expect|self.try_insert(key, val).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1228	insert	unwrap/expect	"self.try_insert(key, val).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_insert2|index|[$pos]|1	src/header/map.rs	1277	try_insert2	index	[$pos]	open			http02-r3	http02-r3
+src/header/map.rs|try_insert2|index|self.indices[probe]|1	src/header/map.rs	1289	try_insert2	index	self.indices[probe]	open			http02-r3	http02-r3
+src/header/map.rs|insert_occupied|index|[index]|2	src/header/map.rs	1305	insert_occupied	index	[index]	open			http02-r1	http02-r3
+src/header/map.rs|insert_occupied|index|[index]|1	src/header/map.rs	1309	insert_occupied	index	[index]	open			http02-r1	http02-r3
+src/header/map.rs|insert_occupied_mult|index|[index]|1	src/header/map.rs	1318	insert_occupied_mult	index	[index]	open			http02-r1	http02-r3
+"src/header/map.rs|append|unwrap/expect|self.try_append(key, value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1373	append	unwrap/expect	"self.try_append(key, value) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_append2|index|[$pos]|1	src/header/map.rs	1422	try_append2	index	[$pos]	open			http02-r3	http02-r3
+src/header/map.rs|try_append2|index|self.indices[probe]|1	src/header/map.rs	1434	try_append2	index	self.indices[probe]	open			http02-r3	http02-r3
+src/header/map.rs|try_append2|index|[pos]|1	src/header/map.rs	1439	try_append2	index	[pos]	open			http02-r3	http02-r3
+src/header/map.rs|find|index|[i]|1	src/header/map.rs	1471	find	index	[i]	open			http02-r1	http02-r3
+src/header/map.rs|remove|index|[idx]|1	src/header/map.rs	1532	remove	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|remove_found|index|self.indices[probe]|1	src/header/map.rs	1554	remove_found	index	self.indices[probe]	open			http02-r1	http02-r3
+src/header/map.rs|remove_found|index|[links.next]|1	src/header/map.rs	1575	remove_found	index	[links.next]	open			http02-r1	http02-r3
+src/header/map.rs|remove_found|index|[links.tail]|1	src/header/map.rs	1576	remove_found	index	[links.tail]	open			http02-r1	http02-r3
+src/header/map.rs|try_grow|index|[first_ideal..]|1	src/header/map.rs	1758	try_grow	index	[first_ideal..]	open			http02-r1	http02-r3
+src/header/map.rs|try_grow|overflow|self.capacity() - self.entries.len()|1	src/header/map.rs	1767	try_grow	overflow	self.capacity() - self.entries.len()	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[idx]|2	src/header/map.rs	1791	remove_extra_value	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[prev].as_mut().unwrap()|1	src/header/map.rs	1806	remove_extra_value	unwrap/expect	raw_links[prev].as_mut().unwrap()	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[next]|2	src/header/map.rs	1810	remove_extra_value	index	[next]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[next].as_mut().unwrap()|1	src/header/map.rs	1815	remove_extra_value	unwrap/expect	raw_links[next].as_mut().unwrap()	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[prev]|2	src/header/map.rs	1819	remove_extra_value	index	[prev]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[prev]|1	src/header/map.rs	1825	remove_extra_value	index	[prev]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[next]|1	src/header/map.rs	1826	remove_extra_value	index	[next]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[idx]|1	src/header/map.rs	1853	remove_extra_value	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|1	src/header/map.rs	1866	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[extra_idx]|2	src/header/map.rs	1871	remove_extra_value	index	[extra_idx]	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|2	src/header/map.rs	1879	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http02-r1	http02-r3
+src/header/map.rs|remove_extra_value|index|[extra_idx]|1	src/header/map.rs	1884	remove_extra_value	index	[extra_idx]	open			http02-r1	http02-r3
+"src/header/map.rs|extend|explicit panic|panic!(""expected a header name, but got None"")|1"	src/header/map.rs	2092	extend	explicit panic	"panic!(""expected a header name, but got None"")"	open			http02-r1	http02-r3
+"src/header/map.rs|extend|unwrap/expect|self.try_entry2(key).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2097	extend	unwrap/expect	"self.try_entry2(key).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+"src/header/map.rs|default|unwrap/expect|HeaderMap::try_with_capacity(0).expect(""zero capacity should never fail"")|1"	src/header/map.rs	2171	default	unwrap/expect	"HeaderMap::try_with_capacity(0).expect(""zero capacity should never fail"")"	open			http02-r1	http02-r3
+src/header/map.rs|append_value|index|[links.tail]|1	src/header/map.rs	2230	append_value	index	[links.tail]	open			http02-r1	http02-r3
+src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|1	src/header/map.rs	2291	size_hint	overflow	map.entries.len() - self.entry	open			http02-r1	http02-r3
+src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|2	src/header/map.rs	2354	size_hint	overflow	map.entries.len() - self.entry	open			http02-r1	http02-r3
+src/header/map.rs|size_hint|overflow|self.len - self.idx|1	src/header/map.rs	2465	size_hint	overflow	self.len - self.idx	open			http02-r1	http02-r3
+"src/header/map.rs|or_insert|unwrap/expect|self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2516	or_insert	unwrap/expect	"self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+"src/header/map.rs|or_insert_with|unwrap/expect|self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2597	or_insert_with	unwrap/expect	"self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+"src/header/map.rs|insert|unwrap/expect|self.try_insert(value).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2720	insert	unwrap/expect	"self.try_insert(value).expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|try_insert|index|[index]|1	src/header/map.rs	2746	try_insert	index	[index]	open			http02-r1	http02-r3
+"src/header/map.rs|insert_entry|unwrap/expect|self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2768	insert_entry	unwrap/expect	"self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")"	open			http02-r1	http02-r3
+src/header/map.rs|next_back|index|[self.index]|1	src/header/map.rs	2927	next_back	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|next_back|index|[idx]|1	src/header/map.rs	2930	next_back	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|next_back|index|[self.index]|2	src/header/map.rs	3003	next_back	index	[self.index]	open			http02-r3	http02-r3
+src/header/map.rs|next_back|index|[idx]|2	src/header/map.rs	3012	next_back	index	[idx]	open			http02-r3	http02-r3
+src/header/map.rs|key|index|[self.index]|1	src/header/map.rs	3104	key	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|get|index|[self.index]|1	src/header/map.rs	3131	get	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|get_mut|index|[self.index]|1	src/header/map.rs	3155	get_mut	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|into_mut|index|[self.index]|1	src/header/map.rs	3182	into_mut	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|append|index|[idx]|1	src/header/map.rs	3257	append	index	[idx]	open			http02-r1	http02-r3
+src/header/map.rs|remove_entry|index|[self.index]|1	src/header/map.rs	3306	remove_entry	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|remove_entry_mult|index|[self.index]|1	src/header/map.rs	3323	remove_entry_mult	index	[self.index]	open			http02-r1	http02-r3
+src/header/map.rs|index|index|(*self.0)[idx]|1	src/header/map.rs	3476	index	index	(*self.0)[idx]	open			http02-r3	http02-r3
+src/header/map.rs|index_mut|index|(*self.0)[idx]|1	src/header/map.rs	3485	index_mut	index	(*self.0)[idx]	open			http02-r3	http02-r3
+"src/header/map.rs|to_raw_capacity|explicit panic|panic!( ""requested capacity {} too large: overflow while converting to raw capac|1"	src/header/map.rs	3600	to_raw_capacity	explicit panic	"panic!( ""requested capacity {} too large: overflow while converting to raw capac"	open			http02-r1	http02-r3
+src/header/name.rs|?|explicit panic|PartialEq|1	src/header/name.rs	43	?	explicit panic	PartialEq	open			http02-r1	http02-r3
+src/header/name.rs|parse_hdr|index|table[*index as usize]|1	src/header/name.rs	1079	parse_hdr	index	table[*index as usize]	open			http02-r1	http02-r3
+src/header/name.rs|from_bytes|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1127	from_bytes	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r3
+src/header/name.rs|from_lowercase|index|HEADER_CHARS_H2[b as usize]|1	src/header/name.rs	1179	from_lowercase	index	HEADER_CHARS_H2[b as usize]	open			http02-r1	http02-r3
+src/header/name.rs|from_static|index|HEADER_CHARS_H2[name_bytes[i] as usize]|1	src/header/name.rs	1264	from_static	index	HEADER_CHARS_H2[name_bytes[i] as usize]	open			http02-r1	http02-r3
+src/header/name.rs|from_static|index|([] as [u8; 0])[0]|1	src/header/name.rs	1270	from_static	index	([] as [u8; 0])[0]	open			http02-r1	http02-r3
+"src/header/name.rs|from_static|unwrap/expect|parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid|1"	src/header/name.rs	1540	from_static	unwrap/expect	"parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid"	open			http02-r1	http02-r3
+src/header/name.rs|from|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1568	from	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r3
+src/header/name.rs|hash|index|HEADER_CHARS[b as usize]|1	src/header/name.rs	1626	hash	index	HEADER_CHARS[b as usize]	open			http02-r1	http02-r3
+src/header/name.rs|eq_ignore_ascii_case|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1640	eq_ignore_ascii_case	index	HEADER_CHARS[*b as usize]	open			http02-r1	http02-r3
+src/header/value.rs|from_static|index|([] as [u8; 0])[0]|1	src/header/value.rs	88	from_static	index	([] as [u8; 0])[0]	open			http02-r1	http02-r3
+src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	183	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	183	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	207	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	207	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/method.rs|as_str|index|[..*len as usize]|1	src/method.rs	342	as_str	index	[..*len as usize]	open			http02-r1	http02-r3
+src/method.rs|write_checked|index|METHOD_CHARS[b as usize]|1	src/method.rs	413	write_checked	index	METHOD_CHARS[b as usize]	open			http02-r1	http02-r3
+src/method.rs|write_checked|index|dst[i]|1	src/method.rs	419	write_checked	index	dst[i]	open			http02-r1	http02-r3
+src/status.rs|as_str|overflow|(self.0.get() - 100)|1	src/status.rs	136	as_str	overflow	(self.0.get() - 100)	open			http02-r1	http02-r3
+"src/uri/authority.rs|from_static|unwrap/expect|Authority::from_shared(Bytes::from_static(src.as_bytes())) .expect(""static str i|1"	src/uri/authority.rs	49	from_static	unwrap/expect	"Authority::from_shared(Bytes::from_static(src.as_bytes())) .expect(""static str i"	open			http02-r1	http02-r3
+src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/authority.rs	61	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/authority.rs	61	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+"src/uri/authority.rs|host|unwrap/expect|auth .rsplitn(2, '@') .next() .expect(""split always has at least 1 item"");|1"	src/uri/authority.rs	488	host	unwrap/expect	"auth .rsplitn(2, '@') .next() .expect(""split always has at least 1 item"");"	open			http02-r1	http02-r3
+src/uri/authority.rs|host|index|host_port.as_bytes()[0]|1	src/uri/authority.rs	493	host	index	host_port.as_bytes()[0]	open			http02-r1	http02-r3
+"src/uri/authority.rs|host|unwrap/expect|host_port .find(']') .expect(""parsing should validate brackets"");|1"	src/uri/authority.rs	494	host	unwrap/expect	"host_port .find(']') .expect(""parsing should validate brackets"");"	open			http02-r1	http02-r3
+"src/uri/authority.rs|host|unwrap/expect|host_port .split(':') .next() .expect(""split always has at least 1 item"")|1"	src/uri/authority.rs	500	host	unwrap/expect	"host_port .split(':') .next() .expect(""split always has at least 1 item"")"	open			http02-r1	http02-r3
+src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/uri/mod.rs|from_shared|index|s[0]|1	src/uri/mod.rs	304	from_shared	index	s[0]	open			http02-r1	http02-r3
+src/uri/mod.rs|from_shared|index|s[0]|2	src/uri/mod.rs	332	from_shared	index	s[0]	open			http02-r1	http02-r3
+"src/uri/mod.rs|from_static|explicit panic|panic!(""static str is not valid URI: {}"", e)|1"	src/uri/mod.rs	365	from_static	explicit panic	"panic!(""static str is not valid URI: {}"", e)"	open			http02-r1	http02-r3
+src/uri/mod.rs|eq|index|[..path.len()]|1	src/uri/mod.rs	957	eq	index	[..path.len()]	open			http02-r1	http02-r3
+src/uri/mod.rs|eq|index|[path.len()..]|1	src/uri/mod.rs	964	eq	index	[path.len()..]	open			http02-r1	http02-r3
+src/uri/mod.rs|eq|index|[..query.len()]|1	src/uri/mod.rs	982	eq	index	[..query.len()]	open			http02-r1	http02-r3
+src/uri/mod.rs|eq|index|[query.len()..]|1	src/uri/mod.rs	986	eq	index	[query.len()..]	open			http02-r1	http02-r3
+src/uri/path.rs|from_static|unwrap/expect|PathAndQuery::from_shared(src).unwrap()|1	src/uri/path.rs	127	from_static	unwrap/expect	PathAndQuery::from_shared(src).unwrap()	open			http02-r1	http02-r3
+src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/path.rs	138	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/path.rs	138	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http02-r1	http02-r3
+src/uri/path.rs|fmt|index|self.data.as_bytes()[0]|1	src/uri/path.rs	335	fmt	index	self.data.as_bytes()[0]	open			http02-r1	http02-r3
+src/uri/scheme.rs|as_str|explicit panic|unreachable!()|1	src/uri/scheme.rs	65	as_str	explicit panic	unreachable!()	open			http02-r1	http02-r3
+src/uri/scheme.rs|eq|explicit panic|unreachable!()|1	src/uri/scheme.rs	136	eq	explicit panic	unreachable!()	open			http02-r1	http02-r3
+src/uri/scheme.rs|parse_exact|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	251	parse_exact	index	SCHEME_CHARS[b as usize]	open			http02-r1	http02-r3
+src/uri/scheme.rs|parse|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	288	parse	index	SCHEME_CHARS[b as usize]	open			http02-r1	http02-r3
+src/version.rs|fmt|explicit panic|unreachable!()|1	src/version.rs	72	fmt	explicit panic	unreachable!()	open			http02-r1	http02-r3
