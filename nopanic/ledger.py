@@ -128,9 +128,10 @@ def main():
     errs = {'errors': read_stdout(os.path.join(run, 'stdout.log'))}
     stderr = open(os.path.join(run, 'stderr.log'), errors='replace').read()
     finished = bool(re.search(r'due to \d+ previous error|Finished', stderr)) and 'uncaught panic' not in stderr
-    crashed = set()
-    for d, f in re.findall(r'bug caught \[def_id: DefId\([^~]*~ ([^)]*)\), span: ([^:]+):', stderr):
+    crashed, crash_list = set(), []
+    for at, d, f, ln in re.findall(r"panicked at (\S+):\n(?:.*\n){0,3}?note: bug caught \[def_id: DefId\([^~]*~ ([^)]*)\), span: ([^:]+):(\d+)", stderr):
         crashed.add((f, re.split(r'::', d)[-1]))
+        crash_list.append((re.sub(r'\[[0-9a-f]+\]', '', d), f, ln, at))
 
     sites, precond, other = [], [], collections.Counter()
     for e in errs['errors']:
@@ -193,6 +194,9 @@ def main():
         with open(summary, 'w') as fh:
             fh.write(f'# Panic ledger\n\n{line}\n\nGenerated from {ledger} on {today}. Statuses and the method are described in ledger.py.\n')
             fh.write('\n## Awaiting sign-off\n\n' + ('\n'.join(f'- {r["status"]}: {link(r)} in `{r["fn"]}` ({r["kind"]}): {r["note"]}' for r in bugs) or 'None.') + '\n')
+            fh.write('\n## Functions Flux crashed on (unchecked)\n\n' + ('\n'.join(
+                f'- `{d}` at ' + (f'[{f}:{ln}]({url}/blob/{rev}/{prefix}{f}#L{ln})' if url else f'{f}:{ln}') + f': Flux panicked at `{at}`'
+                for d, f, ln, at in crash_list) or 'None.') + '\n')
             fh.write(f'\n## All sites\n\nLinks are pinned to commit {rev[:10] or "(none)"}.\n\n| status | site | fn | kind | code | note |\n|---|---|---|---|---|---|\n')
             rank = {s: i for i, s in enumerate(['suspected bug', 'confirmed bug', 'open', 'unchecked', 'moved to callers', 'trusted', 'proved'])}
             for r in sorted(rows.values(), key=lambda r: (rank.get(r['status'], 9), r['file'], int(r.get('line') or 0))):
