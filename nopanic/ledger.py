@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Merge one recorded Flux no-panic run into a PANICS.tsv ledger.
+
+usage: ledger.py RUN_DIR CRATE_DIR LEDGER.tsv [--summary PANICS.md --name NAME --url REPO_URL]
+
+With --url, links are pinned to CRATE_DIR's HEAD commit, so they never drift.
+
+RUN_DIR is a `fourgate flux` recording (errors.json, stderr.log) made with
+-Fcatch-bugs=true. CRATE_DIR is the checkout the run checked.
+
+Each row is one panic site: unwrap/expect, index (incl. slices), overflow, or
+explicit panic (panic!/assert!/unreachable!). Sites are keyed on file, enclosing
+fn, kind, the code at the site (inside any macro of the crate's own) and an
+occurrence number, not on line numbers,
+so adding specs does not renumber them.
+
+Statuses. The script sets:
+  open        reported by this run
+  proved      not reported by a finished run, and its fn did not crash
+  unchecked   its fn crashed in this run (catch-bugs), so nothing is known
+Hand-set statuses are kept and never overwritten by the script:
+  trusted, suspected bug, confirmed bug, moved to callers
+For "moved to callers", put the fn that carries the precondition in the
+`callee` column; the script counts call sites that still fail it ("k failing").
+A moved site counts as proved only when that count is 0 and no downstream
+crate's ledger still lists the callee.
+"""
+import json, re, sys, os, csv, collections, datetime, subprocess
+
+HAND = {'trusted', 'suspected bug', 'confirmed bug', 'moved to callers'}
+COLS = ['key', 'file', 'line', 'fn', 'kind', 'code', 'status', 'callee', 'note', 'first_seen', 'last_seen']
+FN = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:default\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+"[^"]*"\s+)?fn\s+(\w+)')
+
+
+def local_span(sp):
+    """Follow macro expansions back to the first span in the crate's own source."""
+    """Return (inner, outer): the innermost span in the crate's own source, which
+    shows what panics, and the outermost invocation there, which says where."""
+    inner = outer = sp if not sp['file_name'].startswith('/') else None
+    while sp.get('expansion'):
+        sp = sp['expansion']['span']
+        if not sp['file_name'].startswith('/'):
+            inner = inner or sp
+            outer = sp
+    return inner, outer
+
+
+def read_stdout(path):
+    """E0999 diagnostics from cargo's JSON stream, with spans mapped out of macros.
+
+    errors.json keeps only the primary span, which for panic!/assert! sits in core;
+    the expansion chain in the raw stream says where the macro was invoked."""
+    out = []
+    for raw in open(path, errors='replace'):
+        try:
+            j = json.loads(raw)
+        except ValueError:
+            continue
+        m = j.get('message')
+        if j.get('reason') != 'compiler-message' or not m or (m.get('code') or {}).get('code') != 'E0999':
+            continue
+        prim = [sp for sp in m['spans'] if sp['is_primary']] or m['spans']
+        inner, outer = local_span(prim[0]) if prim else (None, None)
+        conv = lambda sp: dict(file=sp['file_name'], line_start=sp['line_start'], line_end=sp['line_end'],
+                               column_start=sp['column_start'], column_end=sp['column_end'], label=sp.get('label'))
+        spans = [] if inner is None else [conv(inner), conv(outer)]
+        out.append(dict(kind='diagnostic', code='E0999', message=m['message'], spans=spans))
+    return out
+
+
+def load_src(crate, f, cache={}):
+    if f not in cache:
+        p = os.path.join(crate, f)
+        cache[f] = open(p, errors='replace').read().split('\n') if os.path.exists(p) else []
+    return cache[f]
+
+
+def enclosing_fn(lines, line):
+    for i in range(min(line, len(lines)) - 1, -1, -1):
+        m = FN.match(lines[i])
+        if m:
+            return m.group(1)
+    return '?'
+
+
+def classify(e, crate):
+    """Return (kind, code) for a panic site, or None."""
+    m = e['message']
+    s = e['spans'][0] if e['spans'] else None
+    if not s or s['file'].startswith('/'):
+        return None  # macro bodies from other crates; counted in the summary
+    L = load_src(crate, s['file'])
+    if not L:
+        return None
+    end = L[s['line_end'] - 1][:s['column_end'] - 1]
+    span = '\n'.join(L[s['line_start'] - 1:s['line_end']])[s['column_start'] - 1:]
+    if s['line_start'] == s['line_end']:
+        span = L[s['line_start'] - 1][s['column_start'] - 1:s['column_end'] - 1]
+    code = re.sub(r'\s+', ' ', span).strip()[:80]
+    if 'may panic' in m:
+        callee = re.sub(r'\[[0-9a-f]+\]', '', re.search(r'call to (\S+) may panic', m).group(1))
+        if re.search(r'panicking::|unreachable|begin_panic|assert_failed', callee):
+            return 'explicit panic', code
+        return None
+    if 'arithmetic' in m:
+        return 'overflow', code
+    if 'out-of-bounds' in m:
+        return 'index', code
+    if 'refinement type error' in m:
+        after = L[s['line_end'] - 1][s['column_end'] - 1:] + '\n' + '\n'.join(L[s['line_end']:s['line_end'] + 2])
+        if re.match(r'\s*\.(unwrap|expect)\s*\(', after) or re.search(r'\.(unwrap|expect)\s*\([^)]*\)?\s*$', end):
+            return 'unwrap/expect', code
+        if end.rstrip().endswith(']'):
+            return 'index', code
+        return 'precondition', code  # a call whose precondition fails: not itself a panic
+    return None
+
+
+def main():
+    run, crate, ledger = sys.argv[1:4]
+    summary = sys.argv[sys.argv.index('--summary') + 1] if '--summary' in sys.argv else None
+    name = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else os.path.basename(crate)
+    url = sys.argv[sys.argv.index('--url') + 1].rstrip('/') if '--url' in sys.argv else None
+    rev = subprocess.run(['git', '-C', crate, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip() if url else ''
+    prefix = subprocess.run(['git', '-C', crate, 'rev-parse', '--show-prefix'], capture_output=True, text=True).stdout.strip() if url else ''
+    link = lambda r: f'[{r["file"]}:{r["line"]}]({url}/blob/{rev}/{prefix}{r["file"]}#L{r["line"]})' if url else f'{r["file"]}:{r["line"]}'
+    rid = os.path.basename(run.rstrip('/'))
+    errs = {'errors': read_stdout(os.path.join(run, 'stdout.log'))}
+    stderr = open(os.path.join(run, 'stderr.log'), errors='replace').read()
+    finished = bool(re.search(r'due to \d+ previous error|Finished', stderr)) and 'uncaught panic' not in stderr
+    crashed, crash_list = set(), []
+    for at, d, f, ln in re.findall(r"panicked at (\S+):\n(?:.*\n){0,3}?note: bug caught \[def_id: DefId\([^~]*~ ([^)]*)\), span: ([^:]+):(\d+)", stderr):
+        crashed.add((f, re.split(r'::', d)[-1]))
+        crash_list.append((re.sub(r'\[[0-9a-f]+\]', '', d), f, ln, at))
+
+    sites, precond, other = [], [], collections.Counter()
+    for e in errs['errors']:
+        if e['kind'] != 'diagnostic' or e.get('code') != 'E0999':
+            continue
+        c = classify(e, crate)
+        if not c:
+            other['unclassified'] += 1
+            continue
+        kind, code = c
+        s = e['spans'][1]  # where: the outermost invocation in the crate's source
+        fn = enclosing_fn(load_src(crate, s['file']), s['line_start'])
+        (precond if kind == 'precondition' else sites).append((s['file'], s['line_start'], fn, kind, code))
+
+    occ = collections.Counter()
+    cur = {}
+    for f, line, fn, kind, code in sites:
+        base = f'{f}|{fn}|{kind}|{code}'
+        occ[base] += 1
+        cur[f'{base}|{occ[base]}'] = (f, line, fn, kind, code)
+
+    rows = {}
+    if os.path.exists(ledger):
+        with open(ledger, newline='') as fh:
+            for r in csv.DictReader(fh, delimiter='\t'):
+                rows[r['key']] = r
+    today = datetime.date.today().isoformat()
+    for k, (f, line, fn, kind, code) in cur.items():
+        r = rows.get(k) or dict(key=k, file=f, fn=fn, kind=kind, code=code, status='open', callee='', note='', first_seen=rid)
+        r.update(line=str(line), last_seen=rid)
+        if r['status'] not in HAND:
+            r['status'] = 'open'
+        rows[k] = r
+    for k, r in rows.items():
+        if k in cur or r['status'] in HAND:
+            continue
+        if (r['file'], r['fn']) in crashed:
+            r['status'] = 'unchecked'
+        elif finished:
+            r['status'] = 'proved'
+    for r in rows.values():
+        if r['status'] == 'moved to callers' and r['callee']:
+            n = sum(1 for p in precond if re.search(r'\b' + re.escape(r['callee']) + r'\s*\(', p[4]))
+            r['note'] = re.sub(r'^\d+ failing; ?', '', r['note'])
+            r['note'] = f'{n} failing; ' + r['note']
+
+    with open(ledger, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, COLS, delimiter='\t', extrasaction='ignore')
+        w.writeheader()
+        for k in sorted(rows, key=lambda k: (rows[k]['file'], int(rows[k].get('line') or 0))):
+            w.writerow(rows[k])
+
+    st = collections.Counter(r['status'] for r in rows.values())
+    order = ['proved', 'moved to callers', 'open', 'trusted', 'unchecked', 'suspected bug', 'confirmed bug']
+    line = f'{name}: ' + ', '.join(f'{st[s]} {s}' for s in order if st[s]) + \
+        f' ({len(crashed)} crashed fns; {len(precond)} failing preconditions; {other["unclassified"]} other errors; run {rid}, {"finished" if finished else "NOT finished"})'
+    print(line)
+    if summary:
+        bugs = [r for r in rows.values() if r['status'] in ('suspected bug', 'confirmed bug')]
+        with open(summary, 'w') as fh:
+            fh.write(f'# Panic ledger\n\n{line}\n\nGenerated from {ledger} on {today}. Statuses and the method are described in ledger.py.\n')
+            fh.write('\n## Awaiting sign-off\n\n' + ('\n'.join(f'- {r["status"]}: {link(r)} in `{r["fn"]}` ({r["kind"]}): {r["note"]}' for r in bugs) or 'None.') + '\n')
+            fh.write('\n## Functions Flux crashed on (unchecked)\n\n' + ('\n'.join(
+                f'- `{d}` at ' + (f'[{f}:{ln}]({url}/blob/{rev}/{prefix}{f}#L{ln})' if url else f'{f}:{ln}') + f': Flux panicked at `{at}`'
+                for d, f, ln, at in crash_list) or 'None.') + '\n')
+            fh.write(f'\n## All sites\n\nLinks are pinned to commit {rev[:10] or "(none)"}.\n\n| status | site | fn | kind | code | note |\n|---|---|---|---|---|---|\n')
+            rank = {s: i for i, s in enumerate(['suspected bug', 'confirmed bug', 'open', 'unchecked', 'moved to callers', 'trusted', 'proved'])}
+            for r in sorted(rows.values(), key=lambda r: (rank.get(r['status'], 9), r['file'], int(r.get('line') or 0))):
+                code = r['code'].replace('|', '\\|').replace('`', "'")
+                fh.write(f'| {r["status"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} | `{code}` | {r["note"]} |\n')
+
+
+if __name__ == '__main__':
+    main()
