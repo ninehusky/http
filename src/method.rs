@@ -139,6 +139,7 @@ impl Method {
         }
     }
 
+    #[cfg_attr(flux, flux::sig(fn(src: &[u8][@n]) -> Result<Method, InvalidMethod> requires n <= 15))]
     fn extension_inline(src: &[u8]) -> Result<Method, InvalidMethod> {
         let inline = InlineExtension::new(src)?;
 
@@ -340,6 +341,7 @@ mod extension {
         // Method::from_bytes() assumes this is at least 7
         pub const MAX: usize = 15;
 
+        #[cfg_attr(flux, flux::sig(fn(src: &[u8][@n]) -> Result<InlineExtension, InvalidMethod> requires n <= 15))]
         pub fn new(src: &[u8]) -> Result<InlineExtension, InvalidMethod> {
             let mut data: [u8; InlineExtension::MAX] = Default::default();
 
@@ -424,6 +426,7 @@ mod extension {
 
     // write_checked ensures (among other things) that the first src.len() bytes
     // of dst are valid UTF-8
+    #[cfg_attr(flux, flux::sig(fn(src: &[u8][@n], dst: &mut [u8][@m]) -> Result<(), InvalidMethod> requires n <= m))]
     fn write_checked(src: &[u8], dst: &mut [u8]) -> Result<(), InvalidMethod> {
         for (i, &b) in src.iter().enumerate() {
             let b = METHOD_CHARS[b as usize];
