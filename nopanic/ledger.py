@@ -2,6 +2,10 @@
 """Merge one recorded Flux no-panic run into a PANICS.tsv ledger.
 
 usage: ledger.py RUN_DIR CRATE_DIR LEDGER.tsv [--summary PANICS.md --name NAME --url REPO_URL]
+                 [--fanin MIR_FILE] [--history progress.tsv]
+
+With --fanin, each row gets `callers` and `fan_in` (see fanin.py).
+With --history, one line of counts per run is appended there and shown in PANICS.md.
 
 With --url, links are pinned to CRATE_DIR's HEAD commit, so they never drift.
 
@@ -28,7 +32,9 @@ crate's ledger still lists the callee.
 import json, re, sys, os, csv, collections, datetime, subprocess
 
 HAND = {'trusted', 'suspected bug', 'confirmed bug', 'moved to callers'}
-COLS = ['key', 'file', 'line', 'fn', 'kind', 'code', 'status', 'callee', 'note', 'first_seen', 'last_seen']
+COLS = ['key', 'file', 'line', 'fn', 'kind', 'code', 'status', 'callee', 'note', 'first_seen', 'last_seen',
+        'callers', 'fan_in']
+ORDER = ['proved', 'moved to callers', 'open', 'trusted', 'unchecked', 'suspected bug', 'confirmed bug']
 FN = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:default\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+"[^"]*"\s+)?fn\s+(\w+)')
 
 
@@ -178,6 +184,14 @@ def main():
             r['note'] = re.sub(r'^\d+ failing; ?', '', r['note'])
             r['note'] = f'{n} failing; ' + r['note']
 
+    if '--fanin' in sys.argv:
+        import importlib.util
+        sys.dont_write_bytecode = True
+        spec = importlib.util.spec_from_file_location('fanin', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fanin.py'))
+        fanin = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fanin)
+        fanin.annotate(sys.argv[sys.argv.index('--fanin') + 1], crate, list(rows.values()))
+
     with open(ledger, 'w', newline='') as fh:
         w = csv.DictWriter(fh, COLS, delimiter='\t', extrasaction='ignore')
         w.writeheader()
@@ -185,10 +199,21 @@ def main():
             w.writerow(rows[k])
 
     st = collections.Counter(r['status'] for r in rows.values())
-    order = ['proved', 'moved to callers', 'open', 'trusted', 'unchecked', 'suspected bug', 'confirmed bug']
+    order = ORDER
     line = f'{name}: ' + ', '.join(f'{st[s]} {s}' for s in order if st[s]) + \
         f' ({len(crashed)} crashed fns; {len(precond)} failing preconditions; {other["unclassified"]} other errors; run {rid}, {"finished" if finished else "NOT finished"})'
     print(line)
+    hist = []
+    if '--history' in sys.argv:
+        hpath = sys.argv[sys.argv.index('--history') + 1]
+        hcols = ['run', 'date', 'commit'] + ORDER + ['crashed fns']
+        if os.path.exists(hpath):
+            hist = [h for h in csv.DictReader(open(hpath, newline=''), delimiter='\t') if h['run'] != rid]
+        hist.append(dict(run=rid, date=today, commit=rev[:10], **{s: st[s] for s in ORDER}, **{'crashed fns': len(crashed)}))
+        with open(hpath, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, hcols, delimiter='\t', lineterminator='\n')
+            w.writeheader()
+            w.writerows(hist)
     if summary:
         bugs = [r for r in rows.values() if r['status'] in ('suspected bug', 'confirmed bug')]
         with open(summary, 'w') as fh:
@@ -197,11 +222,24 @@ def main():
             fh.write('\n## Functions Flux crashed on (unchecked)\n\n' + ('\n'.join(
                 f'- `{d}` at ' + (f'[{f}:{ln}]({url}/blob/{rev}/{prefix}{f}#L{ln})' if url else f'{f}:{ln}') + f': Flux panicked at `{at}`'
                 for d, f, ln, at in crash_list) or 'None.') + '\n')
-            fh.write(f'\n## All sites\n\nLinks are pinned to commit {rev[:10] or "(none)"}.\n\n| status | site | fn | kind | code | note |\n|---|---|---|---|---|---|\n')
+            if hist:
+                cols = ['proved', 'open', 'unchecked', 'moved to callers', 'trusted']
+                fh.write('\n## Progress\n\n| run | date | ' + ' | '.join(cols) + ' | crashed fns |\n|' + '---|' * (len(cols) + 3) + '\n')
+                for h in hist:
+                    fh.write(f'| {h["run"]} | {h["date"]} | ' + ' | '.join(str(h.get(c, '')) for c in cols) + f' | {h["crashed fns"]} |\n')
+            fan = sorted((r for r in rows.values() if r['status'] == 'open' and str(r.get('fan_in') or '').isdigit()),
+                         key=lambda r: (-int(r['fan_in']), r['file'], int(r.get('line') or 0)))
+            if fan:
+                fh.write('\n## Open sites by fan-in\n\nFan-in: functions of this crate that can reach the site through calls; '
+                         'callers: those that call its function directly. Approximate (see fanin.py).\n\n'
+                         '| fan-in | callers | site | fn | kind |\n|---|---|---|---|---|\n')
+                for r in fan[:25]:
+                    fh.write(f'| {r["fan_in"]} | {r["callers"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} |\n')
+            fh.write(f'\n## All sites\n\nLinks are pinned to commit {rev[:10] or "(none)"}.\n\n| status | site | fn | kind | fan-in | code | note |\n|---|---|---|---|---|---|---|\n')
             rank = {s: i for i, s in enumerate(['suspected bug', 'confirmed bug', 'open', 'unchecked', 'moved to callers', 'trusted', 'proved'])}
             for r in sorted(rows.values(), key=lambda r: (rank.get(r['status'], 9), r['file'], int(r.get('line') or 0))):
                 code = r['code'].replace('|', '\\|').replace('`', "'")
-                fh.write(f'| {r["status"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} | `{code}` | {r["note"]} |\n')
+                fh.write(f'| {r["status"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} | {r.get("fan_in") or ""} | `{code}` | {r["note"]} |\n')
 
 
 if __name__ == '__main__':
