@@ -154,6 +154,9 @@
 //! ```
 
 #![deny(warnings, missing_docs, missing_debug_implementations)]
+// Flux: integers keep their type's range (u8 <= 255, ...); arithmetic that may overflow
+// yields an unknown value (release builds wrap) and underflow is still reported.
+#![cfg_attr(flux, flux::opts(check_overflow = "strict-under"))]
 
 //#![cfg_attr(not(feature = "std"), no_std)]
 #[cfg(not(feature = "std"))]
