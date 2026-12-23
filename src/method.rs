@@ -331,7 +331,12 @@ mod extension {
 
     #[derive(Clone, PartialEq, Eq, Hash)]
     // Invariant: the first self.1 bytes of self.0 are valid UTF-8.
-    pub struct InlineExtension([u8; InlineExtension::MAX], u8);
+    #[cfg_attr(flux, flux::refined_by(len: int))]
+    #[cfg_attr(flux, flux::invariant(len <= 15))]
+    pub struct InlineExtension(
+        [u8; InlineExtension::MAX],
+        #[cfg_attr(flux, flux::field(u8[len]))] u8,
+    );
 
     #[derive(Clone, PartialEq, Eq, Hash)]
     // Invariant: self.0 contains valid UTF-8.
