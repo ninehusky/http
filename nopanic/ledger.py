@@ -12,11 +12,15 @@ With --url, links are pinned to CRATE_DIR's HEAD commit, so they never drift.
 RUN_DIR is a `fourgate flux` recording (errors.json, stderr.log) made with
 -Fcatch-bugs=true. CRATE_DIR is the checkout the run checked.
 
-Each row is one panic site: unwrap/expect, index (incl. slices), overflow, or
-explicit panic (panic!/assert!/unreachable!). Sites are keyed on file, enclosing
+Each row is one panic site: unwrap/expect, index (incl. slices and std Index
+calls), overflow, or explicit panic (panic!/assert!/unreachable!). A site is one
+source expression: several Flux errors on the same span (e.g. `v[i]` reported
+both as a failed bounds check and as a call that may panic) count once, and the
+site is proved only when no error remains on it. Sites are keyed on file, enclosing
 fn, kind, the code at the site (inside any macro of the crate's own) and an
 occurrence number, not on line numbers,
-so adding specs does not renumber them.
+so adding specs does not renumber them. The occurrence number counts earlier
+appearances of the same code text in the fn's source, not earlier errors.
 
 Statuses. The script sets:
   open        reported by this run
@@ -142,6 +146,7 @@ def main():
         crash_list.append((re.sub(r'\[[0-9a-f]+\]', '', d), f, ln, at))
 
     sites, precond, other = [], [], collections.Counter()
+    seen = set()  # one site per source expression: Flux can report several errors on one span
     for e in errs['errors']:
         if e['kind'] != 'diagnostic' or e.get('code') != 'E0999':
             continue
@@ -150,16 +155,29 @@ def main():
             other['unclassified'] += 1
             continue
         kind, code = c
+        at = tuple((sp['file'], sp['line_start'], sp['column_start'], sp['line_end'], sp['column_end']) for sp in e['spans'])
+        if kind != 'precondition':
+            if at in seen:
+                continue
+            seen.add(at)
         s = e['spans'][1]  # where: the outermost invocation in the crate's source
         fn = enclosing_fn(load_src(crate, s['file']), s['line_start'])
-        (precond if kind == 'precondition' else sites).append((s['file'], s['line_start'], fn, kind, code))
+        (precond if kind == 'precondition' else sites).append((s['file'], s['line_start'], fn, kind, code, s['column_start']))
 
-    occ = collections.Counter()
+    # Occurrence = how many times the same code text appears earlier in the fn's source, so a
+    # key names the same expression whichever other errors come or go.
     cur = {}
-    for f, line, fn, kind, code in sites:
+    for f, line, fn, kind, code, col in sites:
         base = f'{f}|{fn}|{kind}|{code}'
-        occ[base] += 1
-        cur[f'{base}|{occ[base]}'] = (f, line, fn, kind, code)
+        L = load_src(crate, f)
+        start = line
+        while start > 1 and not FN.match(L[start - 1]):
+            start -= 1
+        before = '\n'.join(L[start - 1:line - 1] + [L[line - 1][:col - 1]]) if L else ''
+        n = before.count(code.split('\n')[0]) + 1 if code else 1
+        while f'{base}|{n}' in cur:
+            n += 1
+        cur[f'{base}|{n}'] = (f, line, fn, kind, code)
 
     rows = {}
     if os.path.exists(ledger):
