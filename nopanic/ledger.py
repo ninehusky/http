@@ -107,6 +107,8 @@ def classify(e, crate):
         callee = re.sub(r'\[[0-9a-f]+\]', '', re.search(r'call to (\S+) may panic', m).group(1))
         if re.search(r'panicking::|unreachable|begin_panic|assert_failed', callee):
             return 'explicit panic', code
+        if re.match(r'(core|alloc)::.*::index(_mut)?$', callee):
+            return 'index', code  # Index::index on a Vec, array, str, ...: panics out of bounds
         return None
     if 'arithmetic' in m:
         return 'overflow', code
@@ -207,9 +209,15 @@ def main():
     if '--history' in sys.argv:
         hpath = sys.argv[sys.argv.index('--history') + 1]
         hcols = ['run', 'date', 'commit'] + ORDER + ['crashed fns']
+        old = {}
         if os.path.exists(hpath):
-            hist = [h for h in csv.DictReader(open(hpath, newline=''), delimiter='\t') if h['run'] != rid]
-        hist.append(dict(run=rid, date=today, commit=rev[:10], **{s: st[s] for s in ORDER}, **{'crashed fns': len(crashed)}))
+            hist = list(csv.DictReader(open(hpath, newline=''), delimiter='\t'))
+            old = {h['run']: h for h in hist}
+            hist = [h for h in hist if h['run'] != rid]
+        # A rerun of the ledger on an old run keeps that run's date and commit.
+        when = old.get(rid, {})
+        hist.append(dict(run=rid, date=when.get('date', today), commit=when.get('commit', rev[:10]),
+                         **{s: st[s] for s in ORDER}, **{'crashed fns': len(crashed)}))
         with open(hpath, 'w', newline='') as fh:
             w = csv.DictWriter(fh, hcols, delimiter='\t', lineterminator='\n')
             w.writeheader()
