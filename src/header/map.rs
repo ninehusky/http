@@ -1,4 +1,10 @@
+// Flux: lets loop invariants say "this Pos has the slot property q" (see do_insert_phase_two).
+#![cfg_attr(flux, flux::defs {
+    qualifier ApplyPos(x: int, q: Pos -> bool) { q(Pos { index: x }) }
+})]
+
 use std::collections::hash_map::RandomState;
+
 use std::collections::HashMap;
 use std::convert::TryFrom;
 use std::hash::{BuildHasher, Hash, Hasher};
@@ -84,8 +90,13 @@ pub use self::into_header_name::IntoHeaderName;
 /// assert!(!headers.contains_key(HOST));
 /// ```
 #[derive(Clone)]
+// Flux: n is entries.len(); every used slot in indices points into entries.
+#[cfg_attr(flux, flux::refined_by(n: int))]
+#[cfg_attr(flux, flux::invariant(n <= 32768))]
 pub struct HeaderMap<T = HeaderValue> {
+    #[cfg_attr(flux, flux::field(Box<[Pos{p: p.index < n || p.index == 65535}]>))]
     indices: Box<[Pos]>,
+    #[cfg_attr(flux, flux::field(Vec<Bucket<T>>[n]))]
     entries: Vec<Bucket<T>>,
     // These fields are not often needed, so they are stored in a lazy box to
     // reduce the memory layout of HeaderMap.
@@ -302,8 +313,10 @@ const MAX_SIZE: usize = 1 << 15;
 /// An entry in the hash table. This represents the full hash code for an entry
 /// as well as the position of the entry in the `entries` vector.
 #[derive(Copy, Clone)]
+#[cfg_attr(flux, flux::refined_by(index: int))]
 struct Pos {
     // Index in the `entries` vec
+    #[cfg_attr(flux, flux::field(Size[index]))]
     index: Size,
     // Full hash value for the entry.
     hash: HashValue,
@@ -2412,6 +2425,9 @@ where
 ///
 /// returns the number of displaced elements
 #[inline]
+// Flux: whatever property every slot has (e.g. "points into entries"), the slots still have after
+// old_pos is shifted in.
+#[cfg_attr(flux, flux::sig(fn[hrn q: Pos -> bool](indices: &mut [Pos{p: q(p)}], usize, Pos{p: q(p)}) -> usize))]
 fn do_insert_phase_two(indices: &mut [Pos], mut probe: usize, mut old_pos: Pos) -> usize {
     let mut num_displaced = 0;
 
@@ -3774,6 +3790,7 @@ impl<T> ops::IndexMut<usize> for RawLinks<T> {
 
 impl Pos {
     #[inline]
+    #[cfg_attr(flux, flux::sig(fn(usize[@i], HashValue) -> Pos[i] requires i < 32768))]
     fn new(index: usize, hash: HashValue) -> Self {
         debug_assert!(index < MAX_SIZE);
         Pos {
@@ -3783,6 +3800,7 @@ impl Pos {
     }
 
     #[inline]
+    #[cfg_attr(flux, flux::sig(fn() -> Pos[65535]))]
     fn none() -> Self {
         Pos {
             index: !0,
@@ -3791,16 +3809,19 @@ impl Pos {
     }
 
     #[inline]
+    #[cfg_attr(flux, flux::sig(fn(&Pos[@p]) -> bool[p.index != 65535]))]
     fn is_some(&self) -> bool {
         !self.is_none()
     }
 
     #[inline]
+    #[cfg_attr(flux, flux::sig(fn(&Pos[@p]) -> bool[p.index == 65535]))]
     fn is_none(&self) -> bool {
         self.index == !0
     }
 
     #[inline]
+    #[cfg_attr(flux, flux::sig(fn(&Pos[@p]) -> Option<(usize{v: v == p.index && p.index != 65535}, HashValue)>))]
     fn resolve(&self) -> Option<(usize, HashValue)> {
         if self.is_some() {
             Some((self.index as usize, self.hash))
