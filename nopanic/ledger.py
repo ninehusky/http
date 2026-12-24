@@ -30,15 +30,19 @@ Hand-set statuses are kept and never overwritten by the script:
   trusted, suspected bug, confirmed bug, moved to callers
 For "moved to callers", put the fn that carries the precondition in the
 `callee` column; the script counts call sites that still fail it ("k failing").
-A moved site counts as proved only when that count is 0 and no downstream
-crate's ledger still lists the callee.
+When that count is 0 the script settles the site: if the callee is private
+(or pub(crate)/pub(super)) it becomes proved; if the callee is `pub`, the
+obligation now sits only with callers outside this crate and the site becomes
+"outside callers" (not proved; nothing left to do in this crate). Either one
+goes back to "moved to callers" if an in-crate caller fails again.
+"Done in this crate" = proved + outside callers.
 """
 import json, re, sys, os, csv, collections, datetime, subprocess
 
-HAND = {'trusted', 'suspected bug', 'confirmed bug', 'moved to callers'}
+HAND = {'trusted', 'suspected bug', 'confirmed bug', 'moved to callers', 'outside callers'}
 COLS = ['key', 'file', 'line', 'fn', 'kind', 'code', 'status', 'callee', 'note', 'first_seen', 'last_seen',
         'callers', 'fan_in']
-ORDER = ['proved', 'moved to callers', 'open', 'trusted', 'unchecked', 'suspected bug', 'confirmed bug']
+ORDER = ['proved', 'outside callers', 'moved to callers', 'open', 'trusted', 'unchecked', 'suspected bug', 'confirmed bug']
 FN = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:default\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+"[^"]*"\s+)?fn\s+(\w+)')
 
 
@@ -198,11 +202,29 @@ def main():
             r['status'] = 'unchecked'
         elif finished:
             r['status'] = 'proved'
+    def callee_is_pub(name):
+        # The callee's definition starts with a bare `pub` (not pub(crate) / pub(super)).
+        for dirpath, _, files in os.walk(os.path.join(crate, 'src')):
+            for fname in files:
+                if fname.endswith('.rs'):
+                    for line in open(os.path.join(dirpath, fname), encoding='utf-8', errors='replace'):
+                        m = FN.match(line)
+                        if m and m.group(1) == name:
+                            return re.match(r'\s*pub\s', line) is not None
+        return True  # not found: assume callers can be outside the crate
     for r in rows.values():
-        if r['status'] == 'moved to callers' and r['callee']:
+        if r['status'] in ('moved to callers', 'outside callers') and r['callee']:
             n = sum(1 for p in precond if re.search(r'\b' + re.escape(r['callee']) + r'\s*\(', p[4]))
             r['note'] = re.sub(r'^\d+ failing; ?', '', r['note'])
             r['note'] = f'{n} failing; ' + r['note']
+            if n > 0:
+                r['status'] = 'moved to callers'
+            elif callee_is_pub(r['callee']):
+                r['status'] = 'outside callers'
+            else:
+                r['status'] = 'proved'
+                r['note'] = r['note'] + f' (private callee {r["callee"]}; all callers discharge it)'
+                r['callee'] = ''
 
     if '--fanin' in sys.argv:
         import importlib.util
@@ -220,7 +242,8 @@ def main():
 
     st = collections.Counter(r['status'] for r in rows.values())
     order = ORDER
-    line = f'{name}: ' + ', '.join(f'{st[s]} {s}' for s in order if st[s]) + \
+    done = st['proved'] + st['outside callers']
+    line = f'{name}: {done} of {len(rows)} done in this crate; ' + ', '.join(f'{st[s]} {s}' for s in order if st[s]) + \
         f' ({len(crashed)} crashed fns; {len(precond)} failing preconditions; {other["unclassified"]} other errors; run {rid}, {"finished" if finished else "NOT finished"})'
     print(line)
     hist = []
@@ -237,7 +260,7 @@ def main():
         hist.append(dict(run=rid, date=when.get('date', today), commit=when.get('commit', rev[:10]),
                          **{s: st[s] for s in ORDER}, **{'crashed fns': len(crashed)}))
         with open(hpath, 'w', newline='') as fh:
-            w = csv.DictWriter(fh, hcols, delimiter='\t', lineterminator='\n')
+            w = csv.DictWriter(fh, hcols, delimiter='\t', lineterminator='\n', restval='0')
             w.writeheader()
             w.writerows(hist)
     if summary:
@@ -249,7 +272,7 @@ def main():
                 f'- `{d}` at ' + (f'[{f}:{ln}]({url}/blob/{rev}/{prefix}{f}#L{ln})' if url else f'{f}:{ln}') + f': Flux panicked at `{at}`'
                 for d, f, ln, at in crash_list) or 'None.') + '\n')
             if hist:
-                cols = ['proved', 'open', 'unchecked', 'moved to callers', 'trusted']
+                cols = ['proved', 'outside callers', 'open', 'unchecked', 'moved to callers', 'trusted']
                 fh.write('\n## Progress\n\n| run | date | ' + ' | '.join(cols) + ' | crashed fns |\n|' + '---|' * (len(cols) + 3) + '\n')
                 for h in hist:
                     fh.write(f'| {h["run"]} | {h["date"]} | ' + ' | '.join(str(h.get(c, '')) for c in cols) + f' | {h["crashed fns"]} |\n')
@@ -262,7 +285,7 @@ def main():
                 for r in fan[:25]:
                     fh.write(f'| {r["fan_in"]} | {r["callers"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} |\n')
             fh.write(f'\n## All sites\n\nLinks are pinned to commit {rev[:10] or "(none)"}.\n\n| status | site | fn | kind | fan-in | code | note |\n|---|---|---|---|---|---|---|\n')
-            rank = {s: i for i, s in enumerate(['suspected bug', 'confirmed bug', 'open', 'unchecked', 'moved to callers', 'trusted', 'proved'])}
+            rank = {s: i for i, s in enumerate(['suspected bug', 'confirmed bug', 'open', 'unchecked', 'moved to callers', 'outside callers', 'trusted', 'proved'])}
             for r in sorted(rows.values(), key=lambda r: (rank.get(r['status'], 9), r['file'], int(r.get('line') or 0))):
                 code = r['code'].replace('|', '\\|').replace('`', "'")
                 fh.write(f'| {r["status"]} | {link(r)} | `{r["fn"]}` | {r["kind"]} | {r.get("fan_in") or ""} | `{code}` | {r["note"]} |\n')
