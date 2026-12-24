@@ -1,130 +1,130 @@
 key	file	line	fn	kind	code	status	callee	note	first_seen	last_seen	callers	fan_in
-"src/extensions.rs|write|explicit panic|unreachable!(""TypeId calls write_u64"")|1"	src/extensions.rs	16	write	explicit panic	"unreachable!(""TypeId calls write_u64"")"	open			http16-r3	http16-s12		
-src/header/map.rs|?|explicit panic|PartialEq|3	src/header/map.rs	358	?	explicit panic	PartialEq	open			http16-r3	http16-s12	1	1
-"src/header/map.rs|with_capacity|unwrap/expect|Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	592	with_capacity	unwrap/expect	"Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the requested capacity (plus current length for reserve) exceeds 32768 (MAX_SIZE); documented in http; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-"src/header/map.rs|reserve|unwrap/expect|self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	787	reserve	unwrap/expect	"self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the requested capacity (plus current length for reserve) exceeds 32768 (MAX_SIZE); documented in http; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	1	1
-src/header/map.rs|get2|index|[found]|1	src/header/map.rs	878	get2	index	[found]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|get_mut|index|[found]|1	src/header/map.rs	908	get_mut	index	[found]	open			http16-r3	http16-s12	0	0
+"src/extensions.rs|write|explicit panic|unreachable!(""TypeId calls write_u64"")|1"	src/extensions.rs	16	write	explicit panic	"unreachable!(""TypeId calls write_u64"")"	open			http16-r3	http16-s13		
+src/header/map.rs|?|explicit panic|PartialEq|3	src/header/map.rs	358	?	explicit panic	PartialEq	open			http16-r3	http16-s13	1	1
+"src/header/map.rs|with_capacity|unwrap/expect|Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	592	with_capacity	unwrap/expect	"Self::try_with_capacity(capacity).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the requested capacity (plus current length for reserve) exceeds 32768 (MAX_SIZE); documented in http; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+"src/header/map.rs|reserve|unwrap/expect|self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	787	reserve	unwrap/expect	"self.try_reserve(additional) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the requested capacity (plus current length for reserve) exceeds 32768 (MAX_SIZE); documented in http; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	1	1
+src/header/map.rs|get2|index|[found]|1	src/header/map.rs	878	get2	index	[found]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|get_mut|index|[found]|1	src/header/map.rs	908	get_mut	index	[found]	open			http16-r3	http16-s13	0	0
 src/header/map.rs|drain|index|[..]|1	src/header/map.rs	1149	drain	index	[..]	proved			http16-r3	http16-a2	0	0
-src/header/map.rs|value_iter|index|[idx]|1	src/header/map.rs	1171	value_iter	index	[idx]	open			http16-r3	http16-s12	2	6
-src/header/map.rs|value_iter_mut|index|[idx]|1	src/header/map.rs	1196	value_iter_mut	index	[idx]	open			http16-r3	http16-s12	2	2
-"src/header/map.rs|entry|unwrap/expect|key.try_entry(self).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1243	entry	unwrap/expect	"key.try_entry(self).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-src/header/map.rs|try_entry2|index|$map.indices[$probe]|1	src/header/map.rs	1283	try_entry2	index	$map.indices[$probe]	open			http16-r3	http16-s12	3	4
-src/header/map.rs|try_entry2|index|[$pos]|1	src/header/map.rs	1283	try_entry2	index	[$pos]	open			http16-r3	http16-s12	3	4
-"src/header/map.rs|insert|unwrap/expect|self.try_insert(key, val).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1347	insert	unwrap/expect	"self.try_insert(key, val).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-src/header/map.rs|try_insert2|index|[$pos]|1	src/header/map.rs	1396	try_insert2	index	[$pos]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|try_insert2|index|self.indices[probe]|1	src/header/map.rs	1408	try_insert2	index	self.indices[probe]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|insert_occupied|index|[index]|1	src/header/map.rs	1424	insert_occupied	index	[index]	open			http16-r3	http16-s12	2	5
-src/header/map.rs|insert_occupied|index|[index]|2	src/header/map.rs	1428	insert_occupied	index	[index]	open			http16-r3	http16-s12	2	5
-src/header/map.rs|insert_occupied_mult|index|[index]|1	src/header/map.rs	1436	insert_occupied_mult	index	[index]	open			http16-r3	http16-s12	1	1
-src/header/map.rs|insert_occupied_mult|index|[index]|3	src/header/map.rs	1443	insert_occupied_mult	index	[index]	open			http16-r3	http16-s12	1	1
-"src/header/map.rs|append|unwrap/expect|self.try_append(key, value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1486	append	unwrap/expect	"self.try_append(key, value) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	1	1
-src/header/map.rs|try_append2|index|[$pos]|1	src/header/map.rs	1535	try_append2	index	[$pos]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|try_append2|index|self.indices[probe]|1	src/header/map.rs	1547	try_append2	index	self.indices[probe]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|try_append2|index|[pos]|1	src/header/map.rs	1556	try_append2	index	[pos]	open			http16-r3	http16-s12	2	2
-src/header/map.rs|find|index|[i]|1	src/header/map.rs	1588	find	index	[i]	open			http16-r3	http16-s12	2	3
-src/header/map.rs|remove|index|[idx]|1	src/header/map.rs	1649	remove	index	[idx]	open			http16-r3	http16-s12	0	0
+src/header/map.rs|value_iter|index|[idx]|1	src/header/map.rs	1171	value_iter	index	[idx]	open			http16-r3	http16-s13	2	6
+src/header/map.rs|value_iter_mut|index|[idx]|1	src/header/map.rs	1196	value_iter_mut	index	[idx]	open			http16-r3	http16-s13	2	2
+"src/header/map.rs|entry|unwrap/expect|key.try_entry(self).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1243	entry	unwrap/expect	"key.try_entry(self).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+src/header/map.rs|try_entry2|index|$map.indices[$probe]|1	src/header/map.rs	1283	try_entry2	index	$map.indices[$probe]	open			http16-r3	http16-s13	3	4
+src/header/map.rs|try_entry2|index|[$pos]|1	src/header/map.rs	1283	try_entry2	index	[$pos]	open			http16-r3	http16-s13	3	4
+"src/header/map.rs|insert|unwrap/expect|self.try_insert(key, val).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1347	insert	unwrap/expect	"self.try_insert(key, val).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+src/header/map.rs|try_insert2|index|[$pos]|1	src/header/map.rs	1396	try_insert2	index	[$pos]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|try_insert2|index|self.indices[probe]|1	src/header/map.rs	1408	try_insert2	index	self.indices[probe]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|insert_occupied|index|[index]|1	src/header/map.rs	1424	insert_occupied	index	[index]	open			http16-r3	http16-s13	2	5
+src/header/map.rs|insert_occupied|index|[index]|2	src/header/map.rs	1428	insert_occupied	index	[index]	open			http16-r3	http16-s13	2	5
+src/header/map.rs|insert_occupied_mult|index|[index]|1	src/header/map.rs	1436	insert_occupied_mult	index	[index]	open			http16-r3	http16-s13	1	1
+src/header/map.rs|insert_occupied_mult|index|[index]|3	src/header/map.rs	1443	insert_occupied_mult	index	[index]	open			http16-r3	http16-s13	1	1
+"src/header/map.rs|append|unwrap/expect|self.try_append(key, value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	1486	append	unwrap/expect	"self.try_append(key, value) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	1	1
+src/header/map.rs|try_append2|index|[$pos]|1	src/header/map.rs	1535	try_append2	index	[$pos]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|try_append2|index|self.indices[probe]|1	src/header/map.rs	1547	try_append2	index	self.indices[probe]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|try_append2|index|[pos]|1	src/header/map.rs	1556	try_append2	index	[pos]	open			http16-r3	http16-s13	2	2
+src/header/map.rs|find|index|[i]|1	src/header/map.rs	1588	find	index	[i]	open			http16-r3	http16-s13	2	3
+src/header/map.rs|remove|index|[idx]|1	src/header/map.rs	1649	remove	index	[idx]	open			http16-r3	http16-s13	0	0
 src/header/map.rs|retain|index|[index]|1	src/header/map.rs	1699	retain	index	[index]	proved			http16-r3	http16-a2	0	0
 src/header/map.rs|retain|index|[index]|2	src/header/map.rs	1703	retain	index	[index]	proved			http16-r3	http16-a2	0	0
-src/header/map.rs|retain|index|[index]|3	src/header/map.rs	1705	retain	index	[index]	open			http16-r3	http16-s12	0	0
-"src/header/map.rs|retain|unwrap/expect|self .cold .as_mut() .expect(""an entry with links has extra values"")|1"	src/header/map.rs	1706	retain	unwrap/expect	"self .cold .as_mut() .expect(""an entry with links has extra values"")"	open			http16-r3	http16-s12	0	0
-src/header/map.rs|retain|index|[extra_index]|1	src/header/map.rs	1710	retain	index	[extra_index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|retain|index|[index]|4	src/header/map.rs	1726	retain	index	[index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|retain|index|[index]|5	src/header/map.rs	1728	retain	index	[index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|retain|index|[index]|6	src/header/map.rs	1731	retain	index	[index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|remove_found|index|self.indices[probe]|1	src/header/map.rs	1765	remove_found	index	self.indices[probe]	open			http16-r3	http16-s12	4	5
-src/header/map.rs|remove_found|index|self.indices[moved]|1	src/header/map.rs	1773	remove_found	index	self.indices[moved]	open			http16-r3	http16-s12	4	5
-src/header/map.rs|remove_found|index|[links.next]|1	src/header/map.rs	1777	remove_found	index	[links.next]	open			http16-r3	http16-s12	4	5
-src/header/map.rs|remove_found|index|[links.tail]|1	src/header/map.rs	1778	remove_found	index	[links.tail]	open			http16-r3	http16-s12	4	5
-src/header/map.rs|remove_found|index|self.indices[last_probe]|1	src/header/map.rs	1791	remove_found	index	self.indices[last_probe]	open			http16-r3	http16-s12	4	5
-src/header/map.rs|try_grow|index|[first_ideal..]|1	src/header/map.rs	1966	try_grow	index	[first_ideal..]	open			http16-r3	http16-s12	2	14
-src/header/map.rs|try_grow|overflow|self.capacity() - self.entries.len()|1	src/header/map.rs	1975	try_grow	overflow	self.capacity() - self.entries.len()	open			http16-r3	http16-s12	2	14
+src/header/map.rs|retain|index|[index]|3	src/header/map.rs	1705	retain	index	[index]	open			http16-r3	http16-s13	0	0
+"src/header/map.rs|retain|unwrap/expect|self .cold .as_mut() .expect(""an entry with links has extra values"")|1"	src/header/map.rs	1706	retain	unwrap/expect	"self .cold .as_mut() .expect(""an entry with links has extra values"")"	open			http16-r3	http16-s13	0	0
+src/header/map.rs|retain|index|[extra_index]|1	src/header/map.rs	1710	retain	index	[extra_index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|retain|index|[index]|4	src/header/map.rs	1726	retain	index	[index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|retain|index|[index]|5	src/header/map.rs	1728	retain	index	[index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|retain|index|[index]|6	src/header/map.rs	1731	retain	index	[index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|remove_found|index|self.indices[probe]|1	src/header/map.rs	1765	remove_found	index	self.indices[probe]	open			http16-r3	http16-s13	4	5
+src/header/map.rs|remove_found|index|self.indices[moved]|1	src/header/map.rs	1773	remove_found	index	self.indices[moved]	open			http16-r3	http16-s13	4	5
+src/header/map.rs|remove_found|index|[links.next]|1	src/header/map.rs	1777	remove_found	index	[links.next]	open			http16-r3	http16-s13	4	5
+src/header/map.rs|remove_found|index|[links.tail]|1	src/header/map.rs	1778	remove_found	index	[links.tail]	open			http16-r3	http16-s13	4	5
+src/header/map.rs|remove_found|index|self.indices[last_probe]|1	src/header/map.rs	1791	remove_found	index	self.indices[last_probe]	open			http16-r3	http16-s13	4	5
+src/header/map.rs|try_grow|index|[first_ideal..]|1	src/header/map.rs	1966	try_grow	index	[first_ideal..]	open			http16-r3	http16-s13	2	14
+src/header/map.rs|try_grow|overflow|self.capacity() - self.entries.len()|1	src/header/map.rs	1975	try_grow	overflow	self.capacity() - self.entries.len()	open			http16-r3	http16-s13	2	14
 src/header/map.rs|raw_links|index|[..]|1	src/header/map.rs	1982	raw_links	index	[..]	proved			http16-r3	http16-a2	3	15
-src/header/map.rs|remove_extra_value|index|[idx]|1	src/header/map.rs	1998	remove_extra_value	index	[idx]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[prev].as_mut().unwrap()|1	src/header/map.rs	2013	remove_extra_value	unwrap/expect	raw_links[prev].as_mut().unwrap()	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[next]|1	src/header/map.rs	2016	remove_extra_value	index	[next]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[next].as_mut().unwrap()|1	src/header/map.rs	2021	remove_extra_value	unwrap/expect	raw_links[next].as_mut().unwrap()	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[prev]|4	src/header/map.rs	2024	remove_extra_value	index	[prev]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[prev]|5	src/header/map.rs	2030	remove_extra_value	index	[prev]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[next]|4	src/header/map.rs	2031	remove_extra_value	index	[next]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[idx]|2	src/header/map.rs	2058	remove_extra_value	index	[idx]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|1	src/header/map.rs	2071	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[extra_idx]|1	src/header/map.rs	2076	remove_extra_value	index	[extra_idx]	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|2	src/header/map.rs	2084	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http16-r3	http16-s12	3	18
-src/header/map.rs|remove_extra_value|index|[extra_idx]|2	src/header/map.rs	2089	remove_extra_value	index	[extra_idx]	open			http16-r3	http16-s12	3	18
-"src/header/map.rs|extend|explicit panic|panic!(""expected a header name, but got None"")|1"	src/header/map.rs	2313	extend	explicit panic	"panic!(""expected a header name, but got None"")"	open			http16-r3	http16-s12	0	0
-"src/header/map.rs|extend|unwrap/expect|self.try_entry2(key).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2318	extend	unwrap/expect	"self.try_entry2(key).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-"src/header/map.rs|index|explicit panic|panic!(""no entry found for key {:?}"", index.as_str())|1"	src/header/map.rs	2406	index	explicit panic	"panic!(""no entry found for key {:?}"", index.as_str())"	open			http16-r3	http16-s12	0	0
-src/header/map.rs|append_value|index|[links.tail]|1	src/header/map.rs	2449	append_value	index	[links.tail]	open			http16-r3	http16-s12	2	5
-src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|1	src/header/map.rs	2510	size_hint	overflow	map.entries.len() - self.entry	open			http16-r3	http16-s12	2	2
-src/header/map.rs|size_hint|overflow|self.entries_len - self.entry|1	src/header/map.rs	2600	size_hint	overflow	self.entries_len - self.entry	open			http16-r3	http16-s12	1	1
-src/header/map.rs|size_hint|overflow|self.len - self.idx|1	src/header/map.rs	2725	size_hint	overflow	self.len - self.idx	open			http16-r3	http16-s12	0	0
-"src/header/map.rs|or_insert|unwrap/expect|self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2776	or_insert	unwrap/expect	"self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-"src/header/map.rs|or_insert_with|unwrap/expect|self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2857	or_insert_with	unwrap/expect	"self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	1	3
-"src/header/map.rs|insert|unwrap/expect|self.try_insert(value).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2980	insert	unwrap/expect	"self.try_insert(value).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	0	0
-src/header/map.rs|try_insert|index|[index]|1	src/header/map.rs	3006	try_insert	index	[index]	open			http16-r3	http16-s12	3	8
-"src/header/map.rs|insert_entry|unwrap/expect|self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	3028	insert_entry	unwrap/expect	"self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s12	1	1
-src/header/map.rs|next_back|index|[self.index]|1	src/header/map.rs	3187	next_back	index	[self.index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|next_back|index|self.map.extra_values()[idx]|1	src/header/map.rs	3190	next_back	index	self.map.extra_values()[idx]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|key|index|[self.index]|1	src/header/map.rs	3390	key	index	[self.index]	open			http16-r3	http16-s12	1	1
-src/header/map.rs|get|index|[self.index]|1	src/header/map.rs	3417	get	index	[self.index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|get_mut|index|[self.index]|1	src/header/map.rs	3441	get_mut	index	[self.index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|into_mut|index|[self.index]|1	src/header/map.rs	3468	into_mut	index	[self.index]	open			http16-r3	http16-s12	2	7
-src/header/map.rs|append|index|[idx]|1	src/header/map.rs	3544	append	index	[idx]	open			http16-r3	http16-s12	1	1
-src/header/map.rs|remove_entry|index|[self.index]|1	src/header/map.rs	3596	remove_entry	index	[self.index]	open			http16-r3	http16-s12	1	1
-src/header/map.rs|remove_entry_mult|index|[self.index]|1	src/header/map.rs	3611	remove_entry_mult	index	[self.index]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|index|index|(*self.0)[idx]|1	src/header/map.rs	3762	index	index	(*self.0)[idx]	open			http16-r3	http16-s12	0	0
-src/header/map.rs|index_mut|index|(*self.0)[idx]|1	src/header/map.rs	3769	index_mut	index	(*self.0)[idx]	open			http16-r3	http16-s12	1	19
-src/header/name.rs|?|explicit panic|PartialEq|2	src/header/name.rs	43	?	explicit panic	PartialEq	open			http16-r3	http16-s12	0	0
+src/header/map.rs|remove_extra_value|index|[idx]|1	src/header/map.rs	1998	remove_extra_value	index	[idx]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[prev].as_mut().unwrap()|1	src/header/map.rs	2013	remove_extra_value	unwrap/expect	raw_links[prev].as_mut().unwrap()	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[next]|1	src/header/map.rs	2016	remove_extra_value	index	[next]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[next].as_mut().unwrap()|1	src/header/map.rs	2021	remove_extra_value	unwrap/expect	raw_links[next].as_mut().unwrap()	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[prev]|4	src/header/map.rs	2024	remove_extra_value	index	[prev]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[prev]|5	src/header/map.rs	2030	remove_extra_value	index	[prev]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[next]|4	src/header/map.rs	2031	remove_extra_value	index	[next]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[idx]|2	src/header/map.rs	2058	remove_extra_value	index	[idx]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|1	src/header/map.rs	2071	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[extra_idx]|1	src/header/map.rs	2076	remove_extra_value	index	[extra_idx]	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|unwrap/expect|raw_links[entry_idx].as_mut().unwrap()|2	src/header/map.rs	2084	remove_extra_value	unwrap/expect	raw_links[entry_idx].as_mut().unwrap()	open			http16-r3	http16-s13	3	18
+src/header/map.rs|remove_extra_value|index|[extra_idx]|2	src/header/map.rs	2089	remove_extra_value	index	[extra_idx]	open			http16-r3	http16-s13	3	18
+"src/header/map.rs|extend|explicit panic|panic!(""expected a header name, but got None"")|1"	src/header/map.rs	2313	extend	explicit panic	"panic!(""expected a header name, but got None"")"	open			http16-r3	http16-s13	0	0
+"src/header/map.rs|extend|unwrap/expect|self.try_entry2(key).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2318	extend	unwrap/expect	"self.try_entry2(key).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+"src/header/map.rs|index|explicit panic|panic!(""no entry found for key {:?}"", index.as_str())|1"	src/header/map.rs	2406	index	explicit panic	"panic!(""no entry found for key {:?}"", index.as_str())"	open			http16-r3	http16-s13	0	0
+src/header/map.rs|append_value|index|[links.tail]|1	src/header/map.rs	2449	append_value	index	[links.tail]	open			http16-r3	http16-s13	2	5
+src/header/map.rs|size_hint|overflow|map.entries.len() - self.entry|1	src/header/map.rs	2510	size_hint	overflow	map.entries.len() - self.entry	open			http16-r3	http16-s13	2	2
+src/header/map.rs|size_hint|overflow|self.entries_len - self.entry|1	src/header/map.rs	2600	size_hint	overflow	self.entries_len - self.entry	open			http16-r3	http16-s13	1	1
+src/header/map.rs|size_hint|overflow|self.len - self.idx|1	src/header/map.rs	2725	size_hint	overflow	self.len - self.idx	open			http16-r3	http16-s13	0	0
+"src/header/map.rs|or_insert|unwrap/expect|self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2776	or_insert	unwrap/expect	"self.or_try_insert(default) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+"src/header/map.rs|or_insert_with|unwrap/expect|self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2857	or_insert_with	unwrap/expect	"self.or_try_insert_with(default) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	1	3
+"src/header/map.rs|insert|unwrap/expect|self.try_insert(value).expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	2980	insert	unwrap/expect	"self.try_insert(value).expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	0	0
+src/header/map.rs|try_insert|index|[index]|1	src/header/map.rs	3006	try_insert	index	[index]	open			http16-r3	http16-s13	3	8
+"src/header/map.rs|insert_entry|unwrap/expect|self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")|1"	src/header/map.rs	3028	insert_entry	unwrap/expect	"self.try_insert_entry(value) .expect(""size overflows MAX_SIZE"")"	suspected bug		panics when the map already holds 32768 entries (MAX_SIZE); documented in http, reachable by any caller that inserts that many; Andrew (2026-12-24): looks like a real bug	http16-r3	http16-s13	1	1
+src/header/map.rs|next_back|index|[self.index]|1	src/header/map.rs	3187	next_back	index	[self.index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|next_back|index|self.map.extra_values()[idx]|1	src/header/map.rs	3190	next_back	index	self.map.extra_values()[idx]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|key|index|[self.index]|1	src/header/map.rs	3390	key	index	[self.index]	open			http16-r3	http16-s13	1	1
+src/header/map.rs|get|index|[self.index]|1	src/header/map.rs	3417	get	index	[self.index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|get_mut|index|[self.index]|1	src/header/map.rs	3441	get_mut	index	[self.index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|into_mut|index|[self.index]|1	src/header/map.rs	3468	into_mut	index	[self.index]	open			http16-r3	http16-s13	2	7
+src/header/map.rs|append|index|[idx]|1	src/header/map.rs	3544	append	index	[idx]	open			http16-r3	http16-s13	1	1
+src/header/map.rs|remove_entry|index|[self.index]|1	src/header/map.rs	3596	remove_entry	index	[self.index]	open			http16-r3	http16-s13	1	1
+src/header/map.rs|remove_entry_mult|index|[self.index]|1	src/header/map.rs	3611	remove_entry_mult	index	[self.index]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|index|index|(*self.0)[idx]|1	src/header/map.rs	3762	index	index	(*self.0)[idx]	open			http16-r3	http16-s13	0	0
+src/header/map.rs|index_mut|index|(*self.0)[idx]|1	src/header/map.rs	3769	index_mut	index	(*self.0)[idx]	open			http16-r3	http16-s13	1	19
+src/header/name.rs|?|explicit panic|PartialEq|2	src/header/name.rs	43	?	explicit panic	PartialEq	open			http16-r3	http16-s13	0	0
 src/header/name.rs|parse_hdr|index|table[*index as usize]|1	src/header/name.rs	1084	parse_hdr	index	table[*index as usize]	proved			http16-r3	http16-r3	4	13
 src/header/name.rs|parse_hdr|index|[0..len]|1	src/header/name.rs	1086	parse_hdr	index	[0..len]	proved			http16-r3	http16-a2	4	13
 src/header/name.rs|parse_hdr|index|table[b as usize]|1	src/header/name.rs	1099	parse_hdr	index	table[b as usize]	proved			http16-r3	http16-r3	4	13
 src/header/name.rs|from_bytes|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1138	from_bytes	index	HEADER_CHARS[*b as usize]	proved			http16-r3	http16-r3	2	3
 src/header/name.rs|from_lowercase|index|HEADER_CHARS_H2[b as usize]|1	src/header/name.rs	1190	from_lowercase	index	HEADER_CHARS_H2[b as usize]	proved			http16-r3	http16-r3	0	0
 src/header/name.rs|from_static|index|HEADER_CHARS_H2[name_bytes[i] as usize]|1	src/header/name.rs	1253	from_static	index	HEADER_CHARS_H2[name_bytes[i] as usize]	proved			http16-r3	http16-r3	0	0
-"src/header/name.rs|from_static|explicit panic|panic!(""HeaderName::from_static with invalid bytes"")|1"	src/header/name.rs	1260	from_static	explicit panic	"panic!(""HeaderName::from_static with invalid bytes"")"	open			http16-r3	http16-s12	0	0
-"src/header/name.rs|from_static|unwrap/expect|parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid|1"	src/header/name.rs	1528	from_static	unwrap/expect	"parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid"	open			http16-r3	http16-s12	3	4
+"src/header/name.rs|from_static|explicit panic|panic!(""HeaderName::from_static with invalid bytes"")|1"	src/header/name.rs	1260	from_static	explicit panic	"panic!(""HeaderName::from_static with invalid bytes"")"	open			http16-r3	http16-s13	0	0
+"src/header/name.rs|from_static|unwrap/expect|parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid|1"	src/header/name.rs	1528	from_static	unwrap/expect	"parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect(""static str is invalid"	open			http16-r3	http16-s13	3	4
 src/header/name.rs|from|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1556	from	index	HEADER_CHARS[*b as usize]	proved			http16-r3	http16-r3	0	0
 src/header/name.rs|hash|index|HEADER_CHARS[b as usize]|1	src/header/name.rs	1614	hash	index	HEADER_CHARS[b as usize]	proved			http16-r3	http16-r3	0	0
 src/header/name.rs|eq_ignore_ascii_case|index|HEADER_CHARS[*b as usize]|1	src/header/name.rs	1630	eq_ignore_ascii_case	index	HEADER_CHARS[*b as usize]	proved			http16-r3	http16-r3	8	33
-"src/header/value.rs|from_static|explicit panic|panic!(""HeaderValue::from_static with invalid bytes"")|1"	src/header/value.rs	66	from_static	explicit panic	"panic!(""HeaderValue::from_static with invalid bytes"")"	open			http16-r3	http16-s12	0	0
-src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	167	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	167	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	197	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	197	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
+"src/header/value.rs|from_static|explicit panic|panic!(""HeaderValue::from_static with invalid bytes"")|1"	src/header/value.rs	66	from_static	explicit panic	"panic!(""HeaderValue::from_static with invalid bytes"")"	open			http16-r3	http16-s13	0	0
+src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	167	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/header/value.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	167	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/header/value.rs	197	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/header/value.rs|from_maybe_shared_unchecked|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/header/value.rs	197	from_maybe_shared_unchecked	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
 src/method.rs|as_str|index|[..*len as usize]|1	src/method.rs	359	as_str	index	[..*len as usize]	proved			http16-r3	http16-s10		
 src/method.rs|write_checked|index|METHOD_CHARS[b as usize]|1	src/method.rs	429	write_checked	index	METHOD_CHARS[b as usize]	proved			http16-r3	http16-r3	1	10
 src/method.rs|write_checked|index|dst[i]|1	src/method.rs	435	write_checked	index	dst[i]	proved		under precondition src.len() <= dst.len(); both callers (InlineExtension::new, AllocatedExtension::new) discharge it; write_checked is private	http16-r3	http16-a1	2	6
-src/status.rs|as_str|overflow|(self.0.get() - 100)|1	src/status.rs	135	as_str	overflow	(self.0.get() - 100)	open			http16-r3	http16-s12	0	0
-"src/uri/authority.rs|from_static|explicit panic|panic!(""static str is not valid authority"")|1"	src/uri/authority.rs	66	from_static	explicit panic	"panic!(""static str is not valid authority"")"	open			http16-r3	http16-s12	0	0
-src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/authority.rs	78	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/authority.rs	78	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/authority.rs|port|index|[i + 1..]|1	src/uri/authority.rs	183	port	index	[i + 1..]	open			http16-r3	http16-s12	2	3
-"src/uri/authority.rs|host|unwrap/expect|auth .rsplit('@') .next() .expect(""split always has at least 1 item"");|1"	src/uri/authority.rs	429	host	unwrap/expect	"auth .rsplit('@') .next() .expect(""split always has at least 1 item"");"	open			http16-r3	http16-s12	1	2
-src/uri/authority.rs|host|index|host_port.as_bytes()[0]|1	src/uri/authority.rs	434	host	index	host_port.as_bytes()[0]	open			http16-r3	http16-s12	1	2
-"src/uri/authority.rs|host|unwrap/expect|host_port .find(']') .expect(""parsing should validate brackets"");|1"	src/uri/authority.rs	435	host	unwrap/expect	"host_port .find(']') .expect(""parsing should validate brackets"");"	open			http16-r3	http16-s12	1	2
-src/uri/authority.rs|host|index|[0..i + 1]|1	src/uri/authority.rs	439	host	index	[0..i + 1]	open			http16-r3	http16-s12	1	2
-"src/uri/authority.rs|host|unwrap/expect|host_port .split(':') .next() .expect(""split always has at least 1 item"")|1"	src/uri/authority.rs	441	host	unwrap/expect	"host_port .split(':') .next() .expect(""split always has at least 1 item"")"	open			http16-r3	http16-s12	1	2
+src/status.rs|as_str|overflow|(self.0.get() - 100)|1	src/status.rs	135	as_str	overflow	(self.0.get() - 100)	open			http16-r3	http16-s13	0	0
+"src/uri/authority.rs|from_static|explicit panic|panic!(""static str is not valid authority"")|1"	src/uri/authority.rs	66	from_static	explicit panic	"panic!(""static str is not valid authority"")"	open			http16-r3	http16-s13	0	0
+src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/authority.rs	78	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/authority.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/authority.rs	78	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/authority.rs|port|index|[i + 1..]|1	src/uri/authority.rs	183	port	index	[i + 1..]	open			http16-r3	http16-s13	2	3
+"src/uri/authority.rs|host|unwrap/expect|auth .rsplit('@') .next() .expect(""split always has at least 1 item"");|1"	src/uri/authority.rs	429	host	unwrap/expect	"auth .rsplit('@') .next() .expect(""split always has at least 1 item"");"	open			http16-r3	http16-s13	1	2
+src/uri/authority.rs|host|index|host_port.as_bytes()[0]|1	src/uri/authority.rs	434	host	index	host_port.as_bytes()[0]	open			http16-r3	http16-s13	1	2
+"src/uri/authority.rs|host|unwrap/expect|host_port .find(']') .expect(""parsing should validate brackets"");|1"	src/uri/authority.rs	435	host	unwrap/expect	"host_port .find(']') .expect(""parsing should validate brackets"");"	open			http16-r3	http16-s13	1	2
+src/uri/authority.rs|host|index|[0..i + 1]|1	src/uri/authority.rs	439	host	index	[0..i + 1]	open			http16-r3	http16-s13	1	2
+"src/uri/authority.rs|host|unwrap/expect|host_port .split(':') .next() .expect(""split always has at least 1 item"")|1"	src/uri/authority.rs	441	host	unwrap/expect	"host_port .split(':') .next() .expect(""split always has at least 1 item"")"	open			http16-r3	http16-s13	1	2
 src/uri/authority.rs|validate_authority_bytes|index|AUTHORITY_MAP[b as usize]|1	src/uri/authority.rs	514	validate_authority_bytes	index	AUTHORITY_MAP[b as usize]	proved			http16-r3	http16-r3	2	14
-src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/mod.rs|from_shared|index|s[0]|1	src/uri/mod.rs	304	from_shared	index	s[0]	open			http16-r3	http16-s12	3	4
-src/uri/mod.rs|from_shared|index|s[0]|2	src/uri/mod.rs	332	from_shared	index	s[0]	open			http16-r3	http16-s12	3	4
-"src/uri/mod.rs|from_static|explicit panic|panic!(""static str is not valid URI: {}"", e)|1"	src/uri/mod.rs	365	from_static	explicit panic	"panic!(""static str is not valid URI: {}"", e)"	open			http16-r3	http16-s12	0	0
+src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/mod.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/mod.rs	285	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/mod.rs|from_shared|index|s[0]|1	src/uri/mod.rs	304	from_shared	index	s[0]	open			http16-r3	http16-s13	3	4
+src/uri/mod.rs|from_shared|index|s[0]|2	src/uri/mod.rs	332	from_shared	index	s[0]	open			http16-r3	http16-s13	3	4
+"src/uri/mod.rs|from_static|explicit panic|panic!(""static str is not valid URI: {}"", e)|1"	src/uri/mod.rs	365	from_static	explicit panic	"panic!(""static str is not valid URI: {}"", e)"	open			http16-r3	http16-s13	0	0
 src/uri/mod.rs|eq|index|[..path.len()]|1	src/uri/mod.rs	963	eq	index	[..path.len()]	proved			http16-r3	http16-s11	1	4
 src/uri/mod.rs|eq|index|[path.len()..]|1	src/uri/mod.rs	970	eq	index	[path.len()..]	proved			http16-r3	http16-s11	1	4
 src/uri/mod.rs|eq|index|[..query.len()]|1	src/uri/mod.rs	988	eq	index	[..query.len()]	proved			http16-r3	http16-s11	1	4
 src/uri/mod.rs|eq|index|[query.len()..]|1	src/uri/mod.rs	992	eq	index	[query.len()..]	proved			http16-r3	http16-s11	1	4
-"src/uri/path.rs|from_static|explicit panic|panic!(""static str is not valid path"")|1"	src/uri/path.rs	71	from_static	explicit panic	"panic!(""static str is not valid path"")"	open			http16-r3	http16-s12	0	0
-src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/path.rs	83	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/path.rs	83	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s12		
-src/uri/path.rs|path|index|[..self.query as usize]|1	src/uri/path.rs	138	path	index	[..self.query as usize]	open			http16-r3	http16-s12	1	8
-src/uri/path.rs|query|index|[i as usize..]|1	src/uri/path.rs	188	query	index	[i as usize..]	open			http16-r3	http16-s12	1	8
-src/uri/path.rs|fmt|index|self.data.as_bytes()[0]|1	src/uri/path.rs	280	fmt	index	self.data.as_bytes()[0]	open			http16-r3	http16-s12	0	0
+"src/uri/path.rs|from_static|explicit panic|panic!(""static str is not valid path"")|1"	src/uri/path.rs	71	from_static	explicit panic	"panic!(""static str is not valid path"")"	open			http16-r3	http16-s13	0	0
+src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|1	src/uri/path.rs	83	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/path.rs|from_maybe_shared|unwrap/expect|(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap|2	src/uri/path.rs	83	from_maybe_shared	unwrap/expect	(&mut slot as &mut dyn std::any::Any) .downcast_mut::<Option<$out_ty>>() .unwrap	open			http16-r3	http16-s13		
+src/uri/path.rs|path|index|[..self.query as usize]|1	src/uri/path.rs	138	path	index	[..self.query as usize]	open			http16-r3	http16-s13	1	8
+src/uri/path.rs|query|index|[i as usize..]|1	src/uri/path.rs	188	query	index	[i as usize..]	open			http16-r3	http16-s13	1	8
+src/uri/path.rs|fmt|index|self.data.as_bytes()[0]|1	src/uri/path.rs	280	fmt	index	self.data.as_bytes()[0]	open			http16-r3	http16-s13	0	0
 src/uri/path.rs|scan_path_and_query|index|PATH_MAP[bytes[i] as usize]|1	src/uri/path.rs	495	scan_path_and_query	index	PATH_MAP[bytes[i] as usize]	proved			http16-r3	http16-r3	2	11
 src/uri/path.rs|scan_path_and_query|index|QUERY_MAP[bytes[i] as usize]|1	src/uri/path.rs	518	scan_path_and_query	index	QUERY_MAP[bytes[i] as usize]	proved			http16-r3	http16-r3	2	11
-src/uri/scheme.rs|as_str|explicit panic|unreachable!()|1	src/uri/scheme.rs	65	as_str	explicit panic	unreachable!()	open			http16-r3	http16-s12	6	10
-src/uri/scheme.rs|eq|explicit panic|unreachable!()|1	src/uri/scheme.rs	136	eq	explicit panic	unreachable!()	open			http16-r3	http16-s12	1	5
+src/uri/scheme.rs|as_str|explicit panic|unreachable!()|1	src/uri/scheme.rs	65	as_str	explicit panic	unreachable!()	open			http16-r3	http16-s13	6	10
+src/uri/scheme.rs|eq|explicit panic|unreachable!()|1	src/uri/scheme.rs	136	eq	explicit panic	unreachable!()	open			http16-r3	http16-s13	1	5
 src/uri/scheme.rs|parse_exact|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	249	parse_exact	index	SCHEME_CHARS[b as usize]	proved			http16-r3	http16-r3	1	2
 src/uri/scheme.rs|parse|index|SCHEME_CHARS[b as usize]|1	src/uri/scheme.rs	286	parse	index	SCHEME_CHARS[b as usize]	proved			http16-r3	http16-r3	1	6
-src/version.rs|fmt|explicit panic|unreachable!()|1	src/version.rs	72	fmt	explicit panic	unreachable!()	open			http16-r3	http16-s12	0	0
+src/version.rs|fmt|explicit panic|unreachable!()|1	src/version.rs	72	fmt	explicit panic	unreachable!()	proved			http16-r3	http16-s12	0	0
