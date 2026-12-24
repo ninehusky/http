@@ -23,7 +23,8 @@ use std::fmt;
 
 /// Represents a version of the HTTP spec.
 #[derive(PartialEq, PartialOrd, Copy, Clone, Eq, Ord, Hash)]
-pub struct Version(Http);
+// Flux: a Version never holds `__NonExhaustive` (only the constants below construct one).
+pub struct Version(#[cfg_attr(flux, flux::field(Http[false]))] Http);
 
 impl Version {
     /// `HTTP/0.9`
@@ -43,12 +44,20 @@ impl Version {
 }
 
 #[derive(PartialEq, PartialOrd, Copy, Clone, Eq, Ord, Hash)]
+// Flux: indexed by whether this is the `__NonExhaustive` placeholder.
+#[cfg_attr(flux, flux::refined_by(placeholder: bool))]
 enum Http {
+    #[cfg_attr(flux, flux::variant(Http[false]))]
     Http09,
+    #[cfg_attr(flux, flux::variant(Http[false]))]
     Http10,
+    #[cfg_attr(flux, flux::variant(Http[false]))]
     Http11,
+    #[cfg_attr(flux, flux::variant(Http[false]))]
     H2,
+    #[cfg_attr(flux, flux::variant(Http[false]))]
     H3,
+    #[cfg_attr(flux, flux::variant(Http[true]))]
     __NonExhaustive,
 }
 
